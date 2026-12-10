@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Мария Климова — AI Creator &amp; Producer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
+          },
+          borderRadius: {
+            'ios-sm': '14px',
+            'ios-md': '18px',
+            'ios-lg': '22px',
+            'ios-xl': '26px',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-base: #060911;
+      --glass-bg: rgba(18, 25, 40, 0.62);
+      --glass-bg-elevated: rgba(24, 34, 54, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --text-primary: #F5F7FA;
+      --text-secondary: rgba(235, 240, 250, 0.74);
+      --text-muted: rgba(235, 240, 250, 0.50);
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.16);
+      --blob-1: rgba(10, 132, 255, 0.30);
+      --blob-2: rgba(0, 122, 255, 0.22);
+      --blob-3: rgba(56, 189, 248, 0.14);
+      --input-bg: rgba(10, 14, 24, 0.65);
+      --back-surface: rgba(13, 20, 34, 0.96);
+    }
+
+    html:not(.dark) {
+      --bg-base: #EBF1F8;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(15, 23, 42, 0.10);
+      --text-primary: #0F172A;
+      --text-secondary: rgba(15, 23, 42, 0.74);
+      --text-muted: rgba(15, 23, 42, 0.52);
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --blob-1: rgba(0, 122, 255, 0.22);
+      --blob-2: rgba(56, 189, 248, 0.20);
+      --blob-3: rgba(99, 102, 241, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.82);
+      --back-surface: rgba(244, 248, 255, 0.97);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Ambient gradients behind frosted glass */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      transform: translateZ(0);
+    }
+
+    .blob-top-right {
+      width: 52vw;
+      height: 52vw;
+      top: -14vw;
+      right: -10vw;
+      background: radial-gradient(circle, var(--blob-1), transparent 70%);
+    }
+
+    .blob-bottom-left {
+      width: 48vw;
+      height: 48vw;
+      bottom: -16vw;
+      left: 6vw;
+      background: radial-gradient(circle, var(--blob-2), transparent 70%);
+    }
+
+    .blob-center-accent {
+      width: 34vw;
+      height: 34vw;
+      top: 32%;
+      left: 42%;
+      background: radial-gradient(circle, var(--blob-3), transparent 70%);
+    }
+
+    /* iPadOS Liquid Glass surfaces */
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 10px 34px -10px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .liquid-glass-elevated {
+      background: var(--glass-bg-elevated);
+      backdrop-filter: blur(34px) saturate(180%);
+      -webkit-backdrop-filter: blur(34px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 46px -12px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .glass-input {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .text-secondary-glass {
+      color: var(--text-secondary);
+    }
+
+    .text-muted-glass {
+      color: var(--text-muted);
+    }
+
+    .accent-pill-active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px -4px rgba(10, 132, 255, 0.55);
+    }
+
+    .accent-soft-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(10, 132, 255, 0.28);
+    }
+
+    .square-card {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Strictly square 3D flip card geometry locked inside 1:1 square bounds */
+    .cp-flip-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      min-height: 0;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .cp-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-transition: -webkit-transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .cp-flip-card.is-flipped .cp-card-inner {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .cp-card-front,
+    .cp-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      overflow: hidden;
+      border-radius: 22px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .cp-card-front {
+      z-index: 2;
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+    }
+
+    .cp-card-back {
+      z-index: 3;
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+      background: var(--back-surface);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid rgba(10, 132, 255, 0.45);
+      color: var(--text-primary);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(10, 132, 255, 0.45);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in-smooth {
+      animation: fadeSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Safe top padding for iPadOS status bar / Home Screen blur */
+    .ipad-safe-shell {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 56px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 14px);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 14px);
+    }
+
+    @media (min-width: 1024px) {
+      .ipad-safe-shell {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 56px);
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+        padding-left: calc(env(safe-area-inset-left, 0px) + 20px);
+        padding-right: calc(env(safe-area-inset-right, 0px) + 20px);
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0A84FF]/30">
+  <!-- Background liquid gradients -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-blob blob-top-right"></div>
+    <div class="ambient-blob blob-bottom-left"></div>
+    <div class="ambient-blob blob-center-accent"></div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="fixed top-6 right-6 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main horizontal iPadOS workspace -->
+  <div id="app-root" class="ipad-safe-shell relative z-10 min-h-screen w-full flex flex-col lg:flex-row gap-3 sm:gap-4 lg:gap-5 max-w-[1680px] mx-auto">
+    <!-- Left navigation dock + separate rounded liquid-glass Settings button below -->
+    <div class="flex flex-row lg:flex-col items-center justify-between lg:justify-start gap-2.5 lg:gap-3 lg:w-[84px] shrink-0">
+      <aside
+        aria-label="Быстрая навигация"
+        class="liquid-glass rounded-ios-xl p-2 lg:p-2.5 flex lg:flex-col items-center justify-between lg:justify-start gap-1.5 lg:gap-2 overflow-x-auto lg:overflow-y-auto flex-1 lg:flex-initial w-full"
+      >
+        <div id="left-nav-buttons" class="flex lg:flex-col items-center gap-1.5 lg:gap-2 w-full justify-around lg:justify-start"></div>
+      </aside>
+
+      <button
+        type="button"
+        id="left-settings-btn"
+        onclick="navigateTo('settings')"
+        title="Настройки и тема"
+        aria-label="Настройки"
+        class="liquid-glass w-14 h-14 lg:w-[74px] lg:h-[74px] rounded-[22px] flex flex-col items-center justify-center shrink-0 transition-all cursor-pointer hover:border-[#0A84FF]/50 active:scale-95"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span class="text-[10px] font-medium mt-1 hidden lg:block">Настройки</span>
+      </button>
+    </div>
+
+    <!-- Main workspace column -->
+    <main class="flex-1 min-w-0 flex flex-col gap-3.5 sm:gap-4">
+      <header class="liquid-glass rounded-ios-xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onclick="navigateTo('home')"
+            class="w-10 h-10 rounded-ios-sm accent-pill-active flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
+            title="На главный экран"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
+              <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#0A84FF]">МАРИЯ КЛИМОВА • AI CREATOR &amp; PRODUCER</span>
+              <span class="text-xs text-muted-glass hidden sm:inline">•</span>
+              <span id="current-date-badge" class="text-xs text-muted-glass hidden sm:inline"></span>
+            </div>
+            <h1 id="header-title" class="text-lg sm:text-xl font-semibold tracking-tight truncate">Приступим к работе!</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="openQuickSearchModal()"
+            title="Быстрый поиск по студии"
+            class="w-9 h-9 rounded-ios-sm border border-[var(--glass-border)] hover:border-[#0A84FF]/50 flex items-center justify-center text-secondary-glass hover:text-[var(--text-primary)] transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="edit-mode-btn"
+            onclick="toggleEditMode()"
+            class="px-3.5 py-2 rounded-ios-sm text-xs sm:text-sm font-medium border border-[var(--glass-border)] hover:border-[#0A84FF]/50 transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+            <span id="edit-mode-label">Редактирование</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openAddBlockModal()"
+            class="px-3.5 py-2 rounded-ios-sm text-xs sm:text-sm font-medium accent-soft-badge hover:brightness-110 transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span class="hidden sm:inline">Добавить блок</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="view-container" class="flex-1 min-h-0"></div>
+    </main>
+  </div>
+
+  <!-- Modal dialog -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-md">
+    <div id="modal-panel" class="liquid-glass-elevated rounded-ios-xl w-full max-w-2xl max-h-[88vh] overflow-y-auto p-5 sm:p-6 animate-in-smooth"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'maria_klimova_ai_studio_liquid_glass_v7';
+
+    const DEFAULT_STATE = {
+      creatorName: 'Мария Климова',
+      theme: 'dark',
+      activeView: 'home',
+      selectedClientId: 'client-1',
+      promptTagFilter: 'Все',
+      promptSearch: '',
+      contentDayFilter: 'Все',
+      taskFilter: 'Все',
+      editMode: false,
+
+      blocks: [
+        { id: 'socials', title: 'Соцсети', icon: 'share', visible: true, isCore: true, description: 'Ссылки на соцсети, портфолио и шоурил' },
+        { id: 'clients', title: 'Заказчики', icon: 'briefcase', visible: true, isCore: true, description: 'Карточки клиентов, ТЗ, задачи, работы и презентации' },
+        { id: 'tasks', title: 'Важные задачи', icon: 'check', visible: true, isCore: true, description: 'Приоритетные задачи продакшна и дедлайны' },
+        { id: 'motivation', title: 'Мотивация', icon: 'sparkles', visible: true, isCore: true, description: 'Галерея мотивирующих фото и референсов' },
+        { id: 'prompts', title: 'Prompt Library', icon: 'terminal', visible: true, isCore: true, description: 'База промптов с тегами и копированием в 1 клик' },
+        { id: 'content-plan', title: 'Контент-план', icon: 'calendar', visible: true, isCore: true, description: 'Публикации по дням, статусы, материалы и фон-фото' },
+        { id: 'quick-notes', title: 'Быстрые идеи', icon: 'note', visible: true, isCore: false, description: 'Заметки и концепты роликов на лету' },
+        { id: 'renders-hub', title: 'Референсы и рендеры', icon: 'film', visible: true, isCore: false, description: 'Ссылки на папки с рендерами и референсами' }
+      ],
+
+      customBlocks: [],
+
+      socials: [
+        { id: 'soc-1', platform: 'Instagram', handle: '@maria.klimova.ai', url: 'https://instagram.com', iconDataUrl: '' },
+        { id: 'soc-2', platform: 'Telegram', handle: 't.me/maria_klimova_studio', url: 'https://t.me', iconDataUrl: '' },
+        { id: 'soc-3', platform: 'TikTok', handle: '@maria.klimova.visuals', url: 'https://tiktok.com', iconDataUrl: '' },
+        { id: 'soc-4', platform: 'YouTube', handle: 'Мария Климова • AI Producer', url: 'https://youtube.com', iconDataUrl: '' }
+      ],
+
+      clients: [
+        {
+          id: 'client-1',
+          name: 'AURA SKIN',
+          niche: 'Beauty / Skincare Campaign',
+          status: 'В производстве',
+          tz: 'Создать серию из 8 макро-кадров с каплями сыворотки на стекле и 2 вертикальных AI-ролика (9:16, 10 сек) с мягким студийным светом и отражениями.',
+          works: [
+            { id: 'w-1', title: 'Key Visual — Glass Drop Series v2', type: 'AI Render / Flux', status: 'Согласовано' },
+            { id: 'w-2', title: 'Teaser Loop 9:16 — Morning Dew', type: 'AI Video', status: 'На ревью' }
+          ],
+          tasks: [
+            { id: 'ct-1', title: 'Собрать референсы световых схем', done: true },
+            { id: 'ct-2', title: 'Обучить кастомный стиль под упаковку', done: true },
+            { id: 'ct-3', title: 'Сгенерировать финальные 4K апскейлы', done: false },
+            { id: 'ct-4', title: 'Сделать цветокоррекцию и саунд-дизайн', done: false }
+          ],
+          links: [
+            { id: 'cl-1', label: 'Папка с рендерами (Drive)', url: 'https://drive.google.com' },
+            { id: 'cl-2', label: 'Moodboard & References', url: 'https://pinterest.com' }
+          ],
+          presentations: [
+            {
+              id: 'cp-1',
+              title: 'Презентация концепции AURA SKIN Q4',
+              note: 'Раскадровка, таймлайн и референсы света',
+              url: 'https://figma.com'
+            }
+          ]
+        },
+        {
+          id: 'client-2',
+          name: 'KINETIC FORM',
+          niche: 'Fashion & Techwear',
+          status: 'Брифинг / Тесты',
+          tz: 'Лукбук капсульной коллекции в урбанистическом минимализме: фактура мембранных тканей, холодный сине-серый свет, естественная пластика.',
+          works: [
+            { id: 'w-3', title: 'Lookbook Set 01 — Rain Shell', type: 'Fashion AI Editorial', status: 'В работе' }
+          ],
+          tasks: [
+            { id: 'ct-5', title: 'Согласовать типажи и сеттинг', done: true },
+            { id: 'ct-6', title: 'Подготовить 15 тестовых кадров', done: false }
+          ],
+          links: [
+            { id: 'cl-3', label: 'ТЗ и референсы ткани', url: 'https://notion.so' }
+          ],
+          presentations: [
+            {
+              id: 'cp-2',
+              title: 'Pitch Deck — KINETIC FORM Lookbook',
+              note: 'Локации и ракурсы камеры',
+              url: 'https://pitch.com'
+            }
+          ]
+        }
+      ],
+
+      tasks: [
+        { id: 't-1', title: 'Финализировать промпты для продуктовой съемки', priority: 'Срочно', due: 'Сегодня', done: false },
+        { id: 't-2', title: 'Оформить профиль на LinkedIn и обновить шоурил', priority: 'Супер важно', due: 'Сегодня', done: false },
+        { id: 't-3', title: 'Экспортировать исходники для Reels на пятницу', priority: 'В работе', due: 'Завтра', done: false },
+        { id: 't-4', title: 'Разобрать папку с удачными генерациями', priority: 'Фокус', due: '12 дек', done: true }
+      ],
+
+      motivation: [
+        {
+          id: 'mot-1',
+          title: 'Смелые визуальные миры начинаются с первого кадра',
+          caption: 'Фокус на качестве света, композиции и эмоциях зрителя',
+          gradient: 'from-[#0A84FF]/40 via-[#1E3A8A]/45 to-[#090D16]',
+          imageDataUrl: ''
+        },
+        {
+          id: 'mot-2',
+          title: 'AI Producer — режиссер нового поколения',
+          caption: 'Скорость продакшна + художественный вкус = сильный результат',
+          gradient: 'from-[#0284C7]/40 via-[#0F172A]/60 to-[#0A84FF]/25',
+          imageDataUrl: ''
+        },
+        {
+          id: 'mot-3',
+          title: 'Детали решают всё',
+          caption: 'Проверяй фактуры, блики, анатомию и ритм монтажа',
+          gradient: 'from-[#2563EB]/35 via-[#172554]/55 to-[#060911]',
+          imageDataUrl: ''
+        }
+      ],
+
+      prompts: [
+        {
+          id: 'pr-1',
+          title: 'Editorial Studio Portrait — Soft Rim Light',
+          tag: 'Portrait',
+          model: 'Flux / Midjourney',
+          text: 'Editorial studio portrait of a creative director, natural skin texture, subtle film grain, crisp rim lighting, deep slate blue backdrop, shot on Hasselblad, 85mm f/1.8 --ar 4:5'
+        },
+        {
+          id: 'pr-2',
+          title: 'Luxury Serum Bottle — Water Caustics',
+          tag: 'Product',
+          model: 'Midjourney / Flux',
+          text: 'Minimalist frosted glass skincare serum bottle on wet dark slate, refracted blue water caustics, crisp droplets, studio key light, commercial product photography --ar 3:4'
+        },
+        {
+          id: 'pr-3',
+          title: 'Avant-Garde Outerwear — Concrete Atrium',
+          tag: 'Fashion',
+          model: 'Midjourney',
+          text: 'High-fashion editorial shot of structured technical trench coat in brutalist concrete atrium, diffused daylight, fabric weave detail, slate blue palette --ar 2:3'
+        },
+        {
+          id: 'pr-4',
+          title: 'Glass Skin Glow — Dewy Macro Beauty',
+          tag: 'Beauty',
+          model: 'Flux.1 Dev',
+          text: 'Close-up beauty campaign shot focusing on luminous dewy skin, soft highlight on collarbone, clean architectural shadows, luxury cosmetic aesthetic'
+        },
+        {
+          id: 'pr-5',
+          title: 'Morning Espresso & Sketchbook — Lifestyle',
+          tag: 'Lifestyle',
+          model: 'Midjourney / Flux',
+          text: 'Warm morning sunlight across minimalist wooden desk, ceramic cup of espresso, open creative storyboard notebook, calm producer workspace mood --ar 16:9'
+        },
+        {
+          id: 'pr-6',
+          title: 'Cinematic Camera Push-In — Neon Rain',
+          tag: 'Video',
+          model: 'Kling / Runway',
+          text: 'Smooth slow dolly push-in shot through gentle rain at night, reflections on wet asphalt, subtle blue and amber light flares, 24fps cinematic motion'
+        }
+      ],
+
+      contentPlan: [
+        {
+          id: 'cp-item-1',
+          title: 'Кейс: AI-кампейн для бьюти-бренда за 4 дня',
+          todoNote: 'Собрать кадры до/после апскейла в 4K, написать хук в начале и прикрепить референсы света.',
+          todoNotes: [
+            'Собрать кадры до/после апскейла в 4K',
+            'Написать сильный хук для первых 2 секунд',
+            'Прикрепить ссылку на папку с референсами света'
+          ],
+          day: 'Понедельник',
+          date: '14 дек',
+          platform: 'Instagram',
+          status: 'Готово',
+          materialUrl: 'https://drive.google.com',
+          accentGradient: 'from-[#0A84FF]/35 to-[#1D4ED8]/25',
+          bgMode: 'glass',
+          bgImage: '',
+          bgOverlayOpacity: 58
+        },
+        {
+          id: 'cp-item-2',
+          title: 'Разбор 3 промптов для реалистичного света',
+          todoNote: 'Проверить параметры освещения в примерах и оформить карточку со сравнением кадров.',
+          todoNotes: [
+            'Проверить параметры освещения на всех 3 примерах',
+            'Собрать коллаж сравнения без пластика в текстурах'
+          ],
+          day: 'Вторник',
+          date: '15 дек',
+          platform: 'Telegram',
+          status: 'В работе',
+          materialUrl: 'https://t.me',
+          accentGradient: 'from-[#38BDF8]/30 to-[#0284C7]/20',
+          bgMode: 'glass',
+          bgImage: '',
+          bgOverlayOpacity: 58
+        },
+        {
+          id: 'cp-item-3',
+          title: 'AI Motion Reel: оживляем статичный рендер',
+          todoNote: 'Экспортировать плавный проход камеры 9:16 и подобрать звуковой акцент.',
+          todoNotes: [
+            'Экспортировать плавный проход камеры в 9:16',
+            'Подобрать ритмичный звуковой акцент и тайминг'
+          ],
+          day: 'Среда',
+          date: '16 дек',
+          platform: 'TikTok',
+          status: 'Идея',
+          materialUrl: 'https://tiktok.com',
+          accentGradient: 'from-[#2563EB]/35 to-[#0F172A]/40',
+          bgMode: 'glass',
+          bgImage: '',
+          bgOverlayOpacity: 58
+        },
+        {
+          id: 'cp-item-4',
+          title: 'Закулисье AI-продакшна: как держим стиль',
+          todoNote: 'Записать голос за кадром о пайплайне отбора кадров и финальном колоре.',
+          todoNotes: [
+            'Записать закадровый голос о пайплайне отбора кадров',
+            'Проверить финальный колор перед публикацией'
+          ],
+          day: 'Четверг',
+          date: '17 дек',
+          platform: 'YouTube',
+          status: 'В работе',
+          materialUrl: 'https://youtube.com',
+          accentGradient: 'from-[#0A84FF]/30 to-[#0369A1]/25',
+          bgMode: 'glass',
+          bgImage: '',
+          bgOverlayOpacity: 58
+        },
+        {
+          id: 'cp-item-5',
+          title: 'Итоги недели и новые визуальные референсы',
+          todoNote: 'Отобрать лучшие кадры недели и выложить подборку в ленту.',
+          todoNotes: [
+            'Отобрать лучшие кадры недели из архива',
+            'Выложить подборку в ленту и проверить ссылки'
+          ],
+          day: 'Пятница',
+          date: '18 дек',
+          platform: 'Instagram',
+          status: 'Опубликовано',
+          materialUrl: 'https://instagram.com',
+          accentGradient: 'from-[#007AFF]/35 to-[#1E40AF]/30',
+          bgMode: 'glass',
+          bgImage: '',
+          bgOverlayOpacity: 58
+        }
+      ],
+
+      quickIdeas: [
+        { id: 'qi-1', text: 'Серия видео-постеров с переходом из скетча в готовый AI-рендер' },
+        { id: 'qi-2', text: 'Подборка «Анти-пластик» для портретов: текстура кожи и естественный свет' }
+      ],
+
+      rendersHub: [
+        { id: 'rh-1', title: 'Master Renders Vault', category: '4K Finals', url: 'https://drive.google.com', note: 'Финальные экспорты без компрессии' },
+        { id: 'rh-2', title: 'Light & Lens Moodboard', category: 'References', url: 'https://are.na', note: 'Схемы света, оптика и кинокадры' }
+      ]
+    };
+
+    const PROMPT_TAGS = ['Fashion', 'Beauty', 'Product', 'Lifestyle', 'Portrait', 'Video'];
+    const DAYS_OF_WEEK = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+    const CONTENT_STATUSES = ['Идея', 'В работе', 'Готово', 'Опубликовано'];
+    const TASK_PRIORITIES = ['Срочно', 'Супер важно', 'В работе', 'Фокус'];
+
+    function getPriorityBadgeStyle(priority = '') {
+      const p = String(priority).toLowerCase();
+      if (p.includes('срочно') || p.includes('высокий')) {
+        return 'bg-red-500/20 text-red-300 border border-red-400/40';
+      }
+      if (p.includes('супер')) {
+        return 'bg-amber-500/20 text-amber-200 border border-amber-400/40';
+      }
+      if (p.includes('работе') || p.includes('средний')) {
+        return 'bg-[#0A84FF]/20 text-sky-300 border border-[#0A84FF]/40';
+      }
+      return 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+    }
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function sanitizeState(rawObj) {
+      const base = cloneDefault();
+      if (!rawObj || typeof rawObj !== 'object') return base;
+
+      return {
+        ...base,
+        creatorName: typeof rawObj.creatorName === 'string' && rawObj.creatorName.trim() ? rawObj.creatorName.trim() : base.creatorName,
+        theme: rawObj.theme === 'light' ? 'light' : 'dark',
+        activeView: typeof rawObj.activeView === 'string' ? rawObj.activeView : 'home',
+        selectedClientId: typeof rawObj.selectedClientId === 'string' ? rawObj.selectedClientId : base.selectedClientId,
+        promptTagFilter: typeof rawObj.promptTagFilter === 'string' ? rawObj.promptTagFilter : 'Все',
+        promptSearch: typeof rawObj.promptSearch === 'string' ? rawObj.promptSearch : '',
+        contentDayFilter: typeof rawObj.contentDayFilter === 'string' ? rawObj.contentDayFilter : 'Все',
+        taskFilter: typeof rawObj.taskFilter === 'string' ? rawObj.taskFilter : 'Все',
+        editMode: Boolean(rawObj.editMode),
+        blocks: Array.isArray(rawObj.blocks) && rawObj.blocks.length ? rawObj.blocks : base.blocks,
+        customBlocks: Array.isArray(rawObj.customBlocks) ? rawObj.customBlocks : base.customBlocks,
+        socials: Array.isArray(rawObj.socials) ? rawObj.socials : base.socials,
+        clients: Array.isArray(rawObj.clients) && rawObj.clients.length ? rawObj.clients : base.clients,
+        tasks: Array.isArray(rawObj.tasks) ? rawObj.tasks : base.tasks,
+        motivation: Array.isArray(rawObj.motivation) ? rawObj.motivation : base.motivation,
+        prompts: Array.isArray(rawObj.prompts) ? rawObj.prompts : base.prompts,
+        contentPlan: Array.isArray(rawObj.contentPlan) ? rawObj.contentPlan : base.contentPlan,
+        quickIdeas: Array.isArray(rawObj.quickIdeas) ? rawObj.quickIdeas : base.quickIdeas,
+        rendersHub: Array.isArray(rawObj.rendersHub) ? rawObj.rendersHub : base.rendersHub
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        return sanitizeState(JSON.parse(raw));
+      } catch (err) {
+        console.error('Failed to load state from localStorage:', err);
+        return cloneDefault();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+        showToast('Не удалось сохранить в localStorage (возможно, слишком большое фото)', 'error');
+      }
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.theme === 'light') {
+        root.classList.remove('dark');
+      } else {
+        root.classList.add('dark');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const accentBorder = type === 'error' ? 'border-red-400/50 text-red-300' : 'border-[#0A84FF]/50';
+      el.className = `liquid-glass-elevated rounded-ios-md px-4 py-2.5 text-xs sm:text-sm font-medium border ${accentBorder} shadow-lg pointer-events-auto animate-in-smooth flex items-center gap-2`;
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-400' : 'bg-[#0A84FF]'}"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        el.style.transition = 'all 0.2s ease';
+        setTimeout(() => el.remove(), 220);
+      }, 2300);
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function uid(prefix = 'id') {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function copyToClipboard(text, successMsg = 'Скопировано в буфер обмена') {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (e) {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Не удалось скопировать текст', 'error');
+      }
+    }
+
+    function toggleEditMode() {
+      state.editMode = !state.editMode;
+      saveState();
+      renderAll();
+      showToast(state.editMode ? 'Режим редактирования включен' : 'Режим редактирования выключен');
+    }
+
+    function navigateTo(view) {
+      state.activeView = view;
+      saveState();
+      renderAll();
+    }
+
+    function renderIcon(name, cls = 'w-5 h-5') {
+      const icons = {
+        home: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>`,
+        share: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`,
+        briefcase: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,
+        check: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+        sparkles: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg>`,
+        terminal: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        calendar: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+        note: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+        film: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>`,
+        layers: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+      };
+      return icons[name] || icons.layers;
+    }
+
+    function compressAndReadImageFile(inputEl, callback, maxSide = 1200, quality = 0.82) {
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+      if (file.size > 14 * 1024 * 1024) {
+        showToast('Файл больше 14 МБ — выберите изображение поменьше', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              if (width >= height) {
+                height = Math.round((height * maxSide) / width);
+                width = maxSide;
+              } else {
+                width = Math.round((width * maxSide) / height);
+                height = maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, width);
+            canvas.height = Math.max(1, height);
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              callback(reader.result);
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL('image/jpeg', quality));
+          } catch (err) {
+            callback(reader.result);
+          }
+        };
+        img.onerror = () => showToast('Не удалось обработать изображение', 'error');
+        img.src = reader.result;
+      };
+      reader.onerror = () => showToast('Ошибка чтения изображения', 'error');
+      reader.readAsDataURL(file);
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const panel = document.getElementById('modal-panel');
+      if (!backdrop || !panel) return;
+      panel.innerHTML = html;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    function renderChrome() {
+      applyTheme();
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+      const dateBadge = document.getElementById('current-date-badge');
+      if (dateBadge) dateBadge.textContent = dateStr;
+
+      const editBtn = document.getElementById('edit-mode-btn');
+      const editLabel = document.getElementById('edit-mode-label');
+      if (editBtn && editLabel) {
+        if (state.editMode) {
+          editBtn.classList.add('accent-pill-active');
+          editLabel.textContent = 'Готово';
+        } else {
+          editBtn.classList.remove('accent-pill-active');
+          editLabel.textContent = 'Редактирование';
+        }
+      }
+
+      const titleMap = {
+        home: 'Приступим к работе!',
+        socials: 'Соцсети и ссылки',
+        clients: 'Рабочее пространство заказчиков',
+        tasks: 'Важные задачи',
+        motivation: 'Галерея мотивации',
+        prompts: 'Prompt Library',
+        'content-plan': 'Контент-план',
+        'quick-notes': 'Быстрые идеи',
+        'renders-hub': 'Референсы и рендеры',
+        settings: 'Настройки и блоки'
+      };
+      let headerTitle = titleMap[state.activeView] || 'Приступим к работе!';
+      if (state.activeView.startsWith('custom:')) {
+        const cid = state.activeView.replace('custom:', '');
+        const cb = state.customBlocks.find(b => b.id === cid);
+        if (cb) headerTitle = cb.title;
+      }
+      const headerEl = document.getElementById('header-title');
+      if (headerEl) headerEl.textContent = headerTitle;
+
+      const navItems = [
+        { id: 'home', label: 'Старт', icon: 'home' },
+        ...state.blocks.filter(b => b.visible).map(b => ({ id: b.id, label: b.title, icon: b.icon })),
+        ...state.customBlocks.map(b => ({ id: `custom:${b.id}`, label: b.title, icon: 'layers' }))
+      ];
+
+      const navContainer = document.getElementById('left-nav-buttons');
+      if (navContainer) {
+        navContainer.innerHTML = navItems.map(item => {
+          const active = state.activeView === item.id;
+          return `
+            <button
+              type="button"
+              onclick="navigateTo('${item.id}')"
+              title="${escapeHtml(item.label)}"
+              class="group relative flex flex-col items-center justify-center w-12 h-12 lg:w-16 lg:h-14 rounded-ios-md transition-all shrink-0 cursor-pointer ${
+                active
+                  ? 'accent-pill-active'
+                  : 'hover:bg-white/10 text-secondary-glass hover:text-[var(--text-primary)]'
+              }"
+            >
+              ${renderIcon(item.icon, 'w-5 h-5')}
+              <span class="text-[10px] font-medium mt-0.5 truncate max-w-[60px] hidden lg:block ${active ? 'text-white' : 'text-muted-glass group-hover:text-[var(--text-primary)]'}">
+                ${escapeHtml(item.label.split(' ')[0])}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const leftSettingsBtn = document.getElementById('left-settings-btn');
+      if (leftSettingsBtn) {
+        const isSettingsActive = state.activeView === 'settings';
+        if (isSettingsActive) {
+          leftSettingsBtn.classList.add('accent-pill-active');
+          leftSettingsBtn.classList.remove('text-secondary-glass');
+        } else {
+          leftSettingsBtn.classList.remove('accent-pill-active');
+          leftSettingsBtn.classList.add('text-secondary-glass');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 0. HOME SCREEN ("Приступим к работе!")
+    // =========================================================================
+    function renderHomeDashboard() {
+      const activeTasksCount = state.tasks.filter(t => !t.done).length;
+      const previewTasks = [
+        ...state.tasks.filter(t => !t.done),
+        ...state.tasks.filter(t => t.done)
+      ].slice(0, 5);
+      const upcomingPosts = state.contentPlan.slice(0, 4);
+      const motivationCards = state.motivation.slice(0, 3);
+
+      return `
+        <div class="space-y-4">
+          <!-- Asymmetric top row: 7 cols welcome banner + 5 cols important tasks -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <section class="lg:col-span-7 liquid-glass rounded-ios-xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <div class="space-y-2.5">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium accent-soft-badge">
+                  ${escapeHtml(state.creatorName || 'Мария Климова')} • iPadOS Liquid Glass
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Приступим к работе!</h2>
+                <p class="text-xs sm:text-sm text-secondary-glass max-w-xl leading-relaxed">
+                  Все ключевые рабочие блоки под рукой слева. Управляйте клиентами, библиотекой промптов, контент-планом и задачами — полностью локально и без лишнего поиска.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                <button
+                  type="button"
+                  onclick="navigateTo('clients')"
+                  class="text-left p-3.5 rounded-ios-md bg-white/[0.03] hover:bg-white/[0.06] border border-[var(--glass-border)] transition-all cursor-pointer"
+                >
+                  <div class="text-xl sm:text-2xl font-bold text-[#0A84FF]">${state.clients.length}</div>
+                  <div class="text-xs text-secondary-glass mt-0.5">Заказчики</div>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="navigateTo('tasks')"
+                  class="text-left p-3.5 rounded-ios-md bg-white/[0.03] hover:bg-white/[0.06] border border-[var(--glass-border)] transition-all cursor-pointer"
+                >
+                  <div class="text-xl sm:text-2xl font-bold text-[#0A84FF]">${activeTasksCount}</div>
+                  <div class="text-xs text-secondary-glass mt-0.5">Активных задач</div>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="navigateTo('content-plan')"
+                  class="text-left p-3.5 rounded-ios-md bg-white/[0.03] hover:bg-white/[0.06] border border-[var(--glass-border)] transition-all cursor-pointer"
+                >
+                  <div class="text-xl sm:text-2xl font-bold text-[#0A84FF]">${state.contentPlan.length}</div>
+                  <div class="text-xs text-secondary-glass mt-0.5">Постов в плане</div>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="navigateTo('prompts')"
+                  class="text-left p-3.5 rounded-ios-md bg-white/[0.03] hover:bg-white/[0.06] border border-[var(--glass-border)] transition-all cursor-pointer"
+                >
+                  <div class="text-xl sm:text-2xl font-bold text-[#0A84FF]">${state.prompts.length}</div>
+                  <div class="text-xs text-secondary-glass mt-0.5">Промптов</div>
+                </button>
+              </div>
+            </section>
+
+            <section class="lg:col-span-5 liquid-glass rounded-ios-xl p-5 sm:p-6 flex flex-col justify-between gap-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base sm:text-lg font-semibold">Важные задачи</h3>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full accent-soft-badge font-medium">${activeTasksCount} в фокусе</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="navigateTo('tasks')"
+                  class="text-xs font-medium text-[#0A84FF] hover:underline cursor-pointer shrink-0"
+                >
+                  Все задачи ›
+                </button>
+              </div>
+
+              <div class="space-y-2 max-h-[186px] overflow-y-auto pr-1">
+                ${previewTasks.map(t => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)]">
+                    <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                      <input
+                        type="checkbox"
+                        ${t.done ? 'checked' : ''}
+                        onchange="toggleMainTask('${t.id}')"
+                        class="accent-[#0A84FF] w-4 h-4 rounded shrink-0 cursor-pointer"
+                      />
+                      <span class="text-xs sm:text-sm truncate ${t.done ? 'line-through text-muted-glass' : ''}">
+                        ${escapeHtml(t.title)}
+                      </span>
+                    </label>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${getPriorityBadgeStyle(t.priority)}">
+                        ${escapeHtml(t.priority || 'Фокус')}
+                      </span>
+                      <button
+                        type="button"
+                        onclick="deleteMainTask('${t.id}')"
+                        title="Удалить задачу"
+                        class="w-6 h-6 rounded-full bg-white/[0.06] hover:bg-red-500/25 text-xs text-muted-glass hover:text-red-300 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                `).join('') || `<p class="text-xs text-muted-glass py-4 text-center">Список важных задач пуст</p>`}
+              </div>
+
+              <form onsubmit="addQuickHomeTask(event)" class="flex items-center gap-2 pt-1">
+                <input
+                  type="text"
+                  name="title"
+                  placeholder="Новая важная задача..."
+                  class="glass-input flex-1 min-w-0 rounded-ios-md px-3 py-2 text-xs sm:text-sm"
+                  required
+                />
+                <select
+                  name="priority"
+                  aria-label="Приоритет задачи"
+                  class="glass-input rounded-ios-md px-2.5 py-2 text-xs font-medium cursor-pointer shrink-0"
+                >
+                  ${TASK_PRIORITIES.map(p => `<option value="${p}">${p}</option>`).join('')}
+                </select>
+                <button
+                  type="submit"
+                  aria-label="Добавить задачу"
+                  class="w-9 h-9 rounded-ios-md accent-pill-active flex items-center justify-center text-base font-semibold shrink-0 cursor-pointer transition-transform active:scale-95"
+                >
+                  +
+                </button>
+              </form>
+            </section>
+          </div>
+
+          <!-- Asymmetric bottom row: 5 cols content plan + 7 cols motivation -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <section class="lg:col-span-5 liquid-glass rounded-ios-xl p-5 sm:p-6 flex flex-col justify-between gap-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-semibold">Контент-план</h3>
+                  <p class="text-xs text-secondary-glass">Ближайшие публикации и статусы</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openContentPlanModal()"
+                    class="px-2.5 py-1.5 rounded-ios-sm accent-soft-badge text-xs font-medium cursor-pointer hover:brightness-110"
+                  >
+                    + Пост
+                  </button>
+                  <button
+                    type="button"
+                    onclick="navigateTo('content-plan')"
+                    class="text-xs font-medium text-[#0A84FF] hover:underline cursor-pointer"
+                  >
+                    Весь план ›
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 flex-1">
+                ${upcomingPosts.map(post => {
+                  const hasPhotoBg = post.bgMode === 'photo' && Boolean(post.bgImage);
+                  return `
+                    <div
+                      onclick="openContentPlanModal('${post.id}')"
+                      class="group p-2.5 rounded-ios-md bg-white/[0.03] hover:bg-white/[0.06] border border-[var(--glass-border)] hover:border-[#0A84FF]/45 flex items-center gap-3 transition-all cursor-pointer"
+                    >
+                      ${hasPhotoBg
+                        ? `<img src="${escapeHtml(post.bgImage)}" alt="" onerror="this.src='https://placehold.co/200x200/0F172A/60A5FA?text=AI'" class="w-12 h-12 rounded-ios-sm object-cover shrink-0 border border-[var(--glass-border)]" />`
+                        : `<div class="w-12 h-12 rounded-ios-sm bg-gradient-to-br ${post.accentGradient || 'from-[#0A84FF]/35 to-[#1D4ED8]/25'} border border-[var(--glass-border)] flex items-center justify-center shrink-0 text-[10px] font-bold text-[#0A84FF] text-center px-1">${escapeHtml(post.platform.slice(0, 6).toUpperCase())}</div>`
+                      }
+
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[11px] font-semibold text-[#0A84FF] truncate">${escapeHtml(post.platform)}</span>
+                          <span class="text-[11px] text-muted-glass shrink-0">${escapeHtml(post.day)}, ${escapeHtml(post.date)}</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-medium truncate mt-0.5 group-hover:text-[#0A84FF] transition-colors">
+                          ${escapeHtml(post.title)}
+                        </div>
+                      </div>
+
+                      <span class="text-[10px] font-medium px-2.5 py-1 rounded-full accent-soft-badge shrink-0">
+                        ${escapeHtml(post.status)}
+                      </span>
+                    </div>
+                  `;
+                }).join('') || `<p class="text-xs text-muted-glass text-center py-6">Публикаций пока нет — нажмите «+ Пост»</p>`}
+              </div>
+            </section>
+
+            <section class="lg:col-span-7 liquid-glass rounded-ios-xl p-5 sm:p-6 flex flex-col">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-semibold">Мотивация</h3>
+                  <p class="text-xs text-secondary-glass">Визуальный фокус и референсы настроения</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openMotivationModal()"
+                    class="px-2.5 py-1.5 rounded-ios-sm accent-soft-badge text-xs font-medium cursor-pointer hover:brightness-110"
+                  >
+                    + Фото
+                  </button>
+                  <button
+                    type="button"
+                    onclick="navigateTo('motivation')"
+                    class="text-xs font-medium text-[#0A84FF] hover:underline cursor-pointer"
+                  >
+                    Вся галерея ›
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-4">
+                ${motivationCards.map(m => `
+                  <div
+                    onclick="navigateTo('motivation')"
+                    class="relative overflow-hidden square-card rounded-[24px] border border-[var(--glass-border)] hover:border-[#0A84FF]/55 flex flex-col justify-end p-4 bg-gradient-to-br ${m.gradient || 'from-[#0A84FF]/35 via-[#1E3A8A]/45 to-[#090D16]'} transition-all hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    ${m.imageDataUrl
+                      ? `<img src="${escapeHtml(m.imageDataUrl)}" alt="${escapeHtml(m.title)}" class="absolute inset-0 w-full h-full object-cover z-0" />
+                         <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent z-0"></div>`
+                      : ''
+                    }
+                    <div class="relative z-10 text-white">
+                      <div class="text-xs sm:text-sm font-semibold leading-snug line-clamp-2">${escapeHtml(m.title)}</div>
+                      ${m.caption ? `<p class="text-[11px] text-white/75 mt-1 line-clamp-1">${escapeHtml(m.caption)}</p>` : ''}
+                    </div>
+                  </div>
+                `).join('') || `
+                  <button
+                    type="button"
+                    onclick="openMotivationModal()"
+                    class="col-span-full py-10 rounded-ios-lg border border-dashed border-[var(--glass-border)] text-xs text-secondary-glass hover:border-[#0A84FF] cursor-pointer"
+                  >
+                    + Добавить мотивирующее фото из галереи
+                  </button>
+                `}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function addQuickHomeTask(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const title = (fd.get('title') || '').trim();
+      const priority = fd.get('priority') || 'Срочно';
+      if (!title) return;
+      state.tasks.unshift({
+        id: uid('t'),
+        title,
+        priority,
+        due: 'Сегодня',
+        done: false
+      });
+      e.target.reset();
+      saveState();
+      renderMainView();
+      showToast('Задача добавлена в «Важные задачи»');
+    }
+
+    // =========================================================================
+    // GLOBAL QUICK SEARCH
+    // =========================================================================
+    function openQuickSearchModal() {
+      openModal(`
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold">Быстрый поиск по студии</h3>
+            <button type="button" onclick="closeModal()" class="text-xs text-muted-glass hover:text-[var(--text-primary)] cursor-pointer">✕</button>
+          </div>
+          <input
+            type="text"
+            id="global-search-input"
+            oninput="runQuickSearch(this.value)"
+            placeholder="Введите имя клиента, тег промпта, пост или задачу..."
+            class="glass-input w-full rounded-ios-sm px-3.5 py-2.5 text-sm"
+            autofocus
+          />
+          <div id="global-search-results" class="space-y-2 max-h-72 overflow-y-auto">
+            <p class="text-xs text-muted-glass py-4 text-center">Начните вводить запрос для мгновенного перехода</p>
+          </div>
+        </div>
+      `);
+      setTimeout(() => document.getElementById('global-search-input')?.focus(), 40);
+    }
+
+    function runQuickSearch(rawQuery) {
+      const resultsEl = document.getElementById('global-search-results');
+      if (!resultsEl) return;
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) {
+        resultsEl.innerHTML = `<p class="text-xs text-muted-glass py-4 text-center">Начните вводить запрос для мгновенного перехода</p>`;
+        return;
+      }
+
+      const hits = [];
+      state.clients.forEach(c => {
+        if (c.name.toLowerCase().includes(q) || (c.niche || '').toLowerCase().includes(q)) {
+          hits.push({ label: `Заказчик: ${c.name}`, sub: c.niche || '', action: `closeModal(); selectClient('${c.id}'); navigateTo('clients');` });
+        }
+      });
+      state.prompts.forEach(p => {
+        if (p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q)) {
+          hits.push({ label: `Промпт: ${p.title}`, sub: p.tag, action: `closeModal(); state.promptSearch='${escapeHtml(q)}'; navigateTo('prompts');` });
+        }
+      });
+      state.contentPlan.forEach(cp => {
+        if (cp.title.toLowerCase().includes(q) || cp.platform.toLowerCase().includes(q)) {
+          hits.push({ label: `Контент-план: ${cp.title}`, sub: `${cp.day} • ${cp.platform}`, action: `closeModal(); navigateTo('content-plan');` });
+        }
+      });
+      state.tasks.forEach(t => {
+        if (t.title.toLowerCase().includes(q)) {
+          hits.push({ label: `Задача: ${t.title}`, sub: t.due || '', action: `closeModal(); navigateTo('tasks');` });
+        }
+      });
+
+      resultsEl.innerHTML = hits.length
+        ? hits.map(h => `
+            <button type="button" onclick="${h.action}" class="w-full text-left p-3 rounded-ios-sm bg-white/[0.04] hover:bg-[#0A84FF]/15 border border-[var(--glass-border)] cursor-pointer">
+              <div class="text-xs sm:text-sm font-medium">${escapeHtml(h.label)}</div>
+              <div class="text-[11px] text-muted-glass">${escapeHtml(h.sub)}</div>
+            </button>
+          `).join('')
+        : `<p class="text-xs text-muted-glass py-4 text-center">Ничего не найдено</p>`;
+    }
+
+    // =========================================================================
+    // 1. СОЦСЕТИ
+    // =========================================================================
+    function renderSocialsView() {
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-semibold">Мои соцсети и ссылки</h2>
+              <p class="text-xs sm:text-sm text-secondary-glass">Добавляйте ссылки, меняйте подписи и загружайте собственные иконки</p>
+            </div>
+            <button type="button" onclick="openSocialModal()" class="px-4 py-2.5 rounded-ios-sm accent-pill-active text-xs sm:text-sm font-medium cursor-pointer">
+              + Добавить соцсеть
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            ${state.socials.map(s => `
+              <div class="p-4 rounded-ios-lg bg-white/[0.03] border border-[var(--glass-border)] flex flex-col justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${s.iconDataUrl
+                    ? `<img src="${escapeHtml(s.iconDataUrl)}" alt="${escapeHtml(s.platform)}" class="w-11 h-11 rounded-ios-sm object-cover shrink-0 border border-[var(--glass-border)]" />`
+                    : `<div class="w-11 h-11 rounded-ios-sm accent-soft-badge flex items-center justify-center font-bold text-sm shrink-0">${escapeHtml(s.platform.slice(0, 2).toUpperCase())}</div>`
+                  }
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold truncate">${escapeHtml(s.platform)}</div>
+                    <div class="text-xs text-muted-glass truncate">${escapeHtml(s.handle || '')}</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--glass-border)]">
+                  <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#0A84FF] hover:underline truncate">
+                    Перейти ↗
+                  </a>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="openSocialModal('${s.id}')" class="text-xs text-secondary-glass hover:text-[var(--text-primary)] cursor-pointer">Изм.</button>
+                    <button type="button" onclick="deleteSocial('${s.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function openSocialModal(socialId = null) {
+      const s = socialId ? state.socials.find(item => item.id === socialId) : null;
+      openModal(`
+        <h3 class="text-lg font-semibold mb-4">${s ? 'Редактировать ссылку' : 'Новая соцсеть'}</h3>
+        <form onsubmit="saveSocial(event, '${s ? s.id : ''}')" class="space-y-3.5">
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Название площадки</label>
+            <input type="text" name="platform" value="${s ? escapeHtml(s.platform) : ''}" placeholder="Instagram, Telegram, Behance..." class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Никнейм / подпись</label>
+            <input type="text" name="handle" value="${s ? escapeHtml(s.handle || '') : ''}" placeholder="@username" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Ссылка (URL)</label>
+            <input type="url" name="url" value="${s ? escapeHtml(s.url) : 'https://'}" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Своя иконка / аватар (опционально)</label>
+            <input type="file" id="social-icon-file" accept="image/*" class="glass-input w-full rounded-ios-sm px-3 py-1.5 text-xs" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-ios-sm border border-[var(--glass-border)] text-sm cursor-pointer">Отмена</button>
+            <button type="submit" class="px-5 py-2 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveSocial(e, socialId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const fileInput = document.getElementById('social-icon-file');
+      const existing = socialId ? state.socials.find(item => item.id === socialId) : null;
+
+      const commit = (iconDataUrl) => {
+        const payload = {
+          platform: fd.get('platform').trim(),
+          handle: fd.get('handle').trim(),
+          url: fd.get('url').trim(),
+          iconDataUrl: iconDataUrl || existing?.iconDataUrl || ''
+        };
+        if (existing) {
+          Object.assign(existing, payload);
+        } else {
+          state.socials.push({ id: uid('soc'), ...payload });
+        }
+        saveState();
+        closeModal();
+        renderMainView();
+        showToast('Соцсеть сохранена');
+      };
+
+      if (fileInput?.files?.[0]) {
+        compressAndReadImageFile(fileInput, commit, 320, 0.85);
+      } else {
+        commit('');
+      }
+    }
+
+    function deleteSocial(id) {
+      state.socials = state.socials.filter(s => s.id !== id);
+      saveState();
+      renderMainView();
+    }
+
+    // =========================================================================
+    // 2. ЗАКАЗЧИКИ (with task completion progress bars)
+    // =========================================================================
+    function renderClientsView() {
+      if (!state.clients.length) {
+        return `
+          <section class="liquid-glass rounded-ios-xl p-6 text-center space-y-3">
+            <p class="text-sm text-secondary-glass">Пока нет карточек заказчиков.</p>
+            <button type="button" onclick="openClientModal()" class="px-4 py-2 rounded-ios-sm accent-pill-active text-sm cursor-pointer">+ Добавить заказчика</button>
+          </section>
+        `;
+      }
+
+      const selected = state.clients.find(c => c.id === state.selectedClientId) || state.clients[0];
+      state.selectedClientId = selected.id;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <aside class="lg:col-span-4 liquid-glass rounded-ios-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-semibold">Заказчики</h2>
+              <button type="button" onclick="openClientModal()" class="px-3 py-1.5 rounded-ios-sm accent-soft-badge text-xs font-medium cursor-pointer">+ Новый</button>
+            </div>
+
+            <div class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1">
+              ${state.clients.map(c => {
+                const active = c.id === selected.id;
+                const doneCount = (c.tasks || []).filter(t => t.done).length;
+                const totalCount = (c.tasks || []).length;
+                const percent = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectClient('${c.id}')"
+                    class="w-full text-left p-3.5 rounded-ios-md border transition-all cursor-pointer ${
+                      active ? 'bg-[#0A84FF]/15 border-[#0A84FF]/50' : 'bg-white/[0.025] border-[var(--glass-border)] hover:border-[#0A84FF]/30'
+                    }"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-semibold truncate">${escapeHtml(c.name)}</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded-full accent-soft-badge shrink-0">${escapeHtml(c.status || 'В работе')}</span>
+                    </div>
+                    <div class="text-xs text-muted-glass truncate mt-0.5">${escapeHtml(c.niche || '')}</div>
+                    <div class="mt-2.5 space-y-1.5">
+                      <div class="flex items-center justify-between text-[11px] text-secondary-glass">
+                        <span>Выполненность задач</span>
+                        <span class="font-medium text-[#0A84FF]">${doneCount}/${totalCount} (${percent}%)</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                        <div
+                          class="h-full rounded-full bg-[#0A84FF] transition-all duration-300"
+                          style="width: ${percent}%"
+                        ></div>
+                      </div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </aside>
+
+          <section class="lg:col-span-8 liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--glass-border)]">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-xl font-bold">${escapeHtml(selected.name)}</h3>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full accent-soft-badge">${escapeHtml(selected.status || '')}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-secondary-glass mt-0.5">${escapeHtml(selected.niche || '')}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openClientModal('${selected.id}')" class="px-3 py-1.5 rounded-ios-sm border border-[var(--glass-border)] text-xs cursor-pointer">Редактировать</button>
+                <button type="button" onclick="deleteClient('${selected.id}')" class="px-3 py-1.5 rounded-ios-sm border border-[var(--glass-border)] text-red-400 text-xs cursor-pointer">Удалить</button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)]">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#0A84FF] mb-1.5">Техническое задание (ТЗ)</div>
+              <p class="text-xs sm:text-sm leading-relaxed text-secondary-glass whitespace-pre-line">${escapeHtml(selected.tz || 'ТЗ пока не добавлено')}</p>
+            </div>
+
+            <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-semibold">Задачи по клиенту</h4>
+                <span class="text-xs text-muted-glass">${(selected.tasks || []).filter(t => t.done).length} / ${(selected.tasks || []).length} готово</span>
+              </div>
+
+              <div class="space-y-1.5">
+                ${(selected.tasks || []).map(t => `
+                  <div class="flex items-center justify-between gap-2 p-2 rounded-ios-sm bg-black/15">
+                    <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleClientTask('${selected.id}', '${t.id}')" class="accent-[#0A84FF] w-4 h-4 cursor-pointer" />
+                      <span class="text-xs sm:text-sm ${t.done ? 'line-through text-muted-glass' : ''}">${escapeHtml(t.title)}</span>
+                    </label>
+                    <button type="button" onclick="deleteClientTask('${selected.id}', '${t.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <form onsubmit="addClientTask(event, '${selected.id}')" class="flex gap-2">
+                <input type="text" name="title" placeholder="Добавить задачу по клиенту..." class="glass-input flex-1 rounded-ios-sm px-3 py-1.5 text-xs sm:text-sm" required />
+                <button type="submit" class="px-3.5 py-1.5 rounded-ios-sm accent-pill-active text-xs font-medium cursor-pointer">+</button>
+              </form>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] space-y-2.5">
+                <h4 class="text-sm font-semibold">Работы и ролики</h4>
+                <div class="space-y-2">
+                  ${(selected.works || []).map(w => `
+                    <div class="p-2.5 rounded-ios-sm bg-black/15 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-semibold truncate">${escapeHtml(w.title)}</div>
+                        <div class="text-[11px] text-muted-glass">${escapeHtml(w.type)} · ${escapeHtml(w.status)}</div>
+                      </div>
+                      <button type="button" onclick="deleteClientWork('${selected.id}', '${w.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+                <form onsubmit="addClientWork(event, '${selected.id}')" class="flex gap-1.5 pt-1">
+                  <input type="text" name="title" placeholder="Название работы" class="glass-input flex-1 rounded-ios-sm px-2.5 py-1.5 text-xs" required />
+                  <input type="text" name="type" placeholder="Формат" class="glass-input w-24 rounded-ios-sm px-2.5 py-1.5 text-xs" required />
+                  <button type="submit" class="px-2.5 py-1.5 rounded-ios-sm accent-pill-active text-xs cursor-pointer">+</button>
+                </form>
+              </div>
+
+              <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] space-y-2.5">
+                <h4 class="text-sm font-semibold">Ссылки и презентации</h4>
+                <div class="space-y-2">
+                  ${(selected.presentations || []).map(p => `
+                    <div class="p-2.5 rounded-ios-sm bg-black/15 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-semibold truncate">${escapeHtml(p.title)}</div>
+                        <div class="text-[11px] text-muted-glass truncate">${escapeHtml(p.note || '')}</div>
+                        ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#0A84FF] hover:underline">Открыть презентацию ↗</a>` : ''}
+                      </div>
+                      <button type="button" onclick="deleteClientPresentation('${selected.id}', '${p.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+                    </div>
+                  `).join('')}
+                  ${(selected.links || []).map(l => `
+                    <div class="p-2 rounded-ios-sm bg-black/15 flex items-center justify-between gap-2">
+                      <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#0A84FF] hover:underline truncate">${escapeHtml(l.label)} ↗</a>
+                      <button type="button" onclick="deleteClientLink('${selected.id}', '${l.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+                <form onsubmit="addClientPresentation(event, '${selected.id}')" class="flex gap-1.5 pt-1">
+                  <input type="text" name="title" placeholder="Презентация / ссылка" class="glass-input flex-1 rounded-ios-sm px-2.5 py-1.5 text-xs" required />
+                  <input type="url" name="url" value="https://" class="glass-input w-28 rounded-ios-sm px-2.5 py-1.5 text-xs" required />
+                  <button type="submit" class="px-2.5 py-1.5 rounded-ios-sm accent-pill-active text-xs cursor-pointer">+</button>
+                </form>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function selectClient(id) {
+      state.selectedClientId = id;
+      saveState();
+      renderMainView();
+    }
+
+    function openClientModal(clientId = null) {
+      const c = clientId ? state.clients.find(item => item.id === clientId) : null;
+      openModal(`
+        <h3 class="text-lg font-semibold mb-4">${c ? 'Редактировать заказчика' : 'Новый заказчик'}</h3>
+        <form onsubmit="saveClient(event, '${c ? c.id : ''}')" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">Имя / бренд заказчика</label>
+              <input type="text" name="name" value="${c ? escapeHtml(c.name) : ''}" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">Статус</label>
+              <input type="text" name="status" value="${c ? escapeHtml(c.status || 'В работе') : 'В работе'}" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Направление / ниша</label>
+            <input type="text" name="niche" value="${c ? escapeHtml(c.niche || '') : ''}" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Техническое задание (ТЗ)</label>
+            <textarea name="tz" rows="4" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm">${c ? escapeHtml(c.tz || '') : ''}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-ios-sm border border-[var(--glass-border)] text-sm cursor-pointer">Отмена</button>
+            <button type="submit" class="px-5 py-2 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveClient(e, clientId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = clientId ? state.clients.find(item => item.id === clientId) : null;
+      if (existing) {
+        existing.name = fd.get('name').trim();
+        existing.status = fd.get('status').trim();
+        existing.niche = fd.get('niche').trim();
+        existing.tz = fd.get('tz').trim();
+      } else {
+        const newId = uid('client');
+        state.clients.push({
+          id: newId,
+          name: fd.get('name').trim(),
+          status: fd.get('status').trim() || 'В работе',
+          niche: fd.get('niche').trim(),
+          tz: fd.get('tz').trim(),
+          works: [],
+          tasks: [],
+          links: [],
+          presentations: []
+        });
+        state.selectedClientId = newId;
+      }
+      saveState();
+      closeModal();
+      renderMainView();
+      showToast('Карточка заказчика сохранена');
+    }
+
+    function deleteClient(clientId) {
+      state.clients = state.clients.filter(c => c.id !== clientId);
+      if (state.selectedClientId === clientId) {
+        state.selectedClientId = state.clients[0]?.id || '';
+      }
+      saveState();
+      renderMainView();
+    }
+
+    function addClientTask(e, clientId) {
+      e.preventDefault();
+      const c = state.clients.find(item => item.id === clientId);
+      if (!c) return;
+      const title = e.target.elements.title.value.trim();
+      if (!title) return;
+      c.tasks = c.tasks || [];
+      c.tasks.push({ id: uid('ct'), title, done: false });
+      e.target.reset();
+      saveState();
+      renderMainView();
+    }
+
+    function toggleClientTask(clientId, taskId) {
+      const c = state.clients.find(item => item.id === clientId);
+      const t = c?.tasks?.find(item => item.id === taskId);
+      if (t) {
+        t.done = !t.done;
+        saveState();
+        renderMainView();
+      }
+    }
+
+    function deleteClientTask(clientId, taskId) {
+      const c = state.clients.find(item => item.id === clientId);
+      if (!c) return;
+      c.tasks = (c.tasks || []).filter(item => item.id !== taskId);
+      saveState();
+      renderMainView();
+    }
+
+    function addClientWork(e, clientId) {
+      e.preventDefault();
+      const c = state.clients.find(item => item.id === clientId);
+      if (!c) return;
+      const fd = new FormData(e.target);
+      c.works = c.works || [];
+      c.works.push({ id: uid('w'), title: fd.get('title').trim(), type: fd.get('type').trim(), status: 'В работе' });
+      e.target.reset();
+      saveState();
+      renderMainView();
+    }
+
+    function deleteClientWork(clientId, workId) {
+      const c = state.clients.find(item => item.id === clientId);
+      if (!c) return;
+      c.works = (c.works || []).filter(w => w.id !== workId);
+      saveState();
+      renderMainView();
+    }
+
+    function addClientPresentation(e, clientId) {
+      e.preventDefault();
+      const c = state.clients.find(item => item.id === clientId);
+      if (!c) return;
+      const fd = new FormData(e.target);
+      c.presentations = c.presentations || [];
+      c.presentations.push({
+        id: uid('cp'),
+        title: fd.get('title').trim(),
+        note: 'Материалы и презентация',
+        url: fd.get('url').trim()
+      });
+      e.target.reset();
+      saveState();
+      renderMainView();
+    }
+
+    function deleteClientPresentation(clientId, presId) {
+      const c = state.clients.find(item => item.id === clientId);
+      if (!c) return;
+      c.presentations = (c.presentations || []).filter(p => p.id !== presId);
+      saveState();
+      renderMainView();
+    }
+
+    function deleteClientLink(clientId, linkId) {
+      const c = state.clients.find(item => item.id === clientId);
+      if (!c) return;
+      c.links = (c.links || []).filter(l => l.id !== linkId);
+      saveState();
+      renderMainView();
+    }
+
+    // =========================================================================
+    // 3. ВАЖНЫЕ ЗАДАЧИ
+    // =========================================================================
+    function renderTasksView() {
+      const filter = state.taskFilter || 'Все';
+      const filtered = state.tasks.filter(t => {
+        if (filter === 'Активные') return !t.done;
+        if (filter === 'Выполненные') return t.done;
+        return true;
+      });
+
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-semibold">Важные задачи</h2>
+              <p class="text-xs sm:text-sm text-secondary-glass">Ключевые приоритеты и дедлайны</p>
+            </div>
+            <div class="flex gap-1.5">
+              ${['Все', 'Активные', 'Выполненные'].map(f => `
+                <button
+                  type="button"
+                  onclick="setTaskFilter('${f}')"
+                  class="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
+                    filter === f ? 'accent-pill-active' : 'border border-[var(--glass-border)] text-secondary-glass hover:border-[#0A84FF]/45'
+                  }"
+                >${f}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <form onsubmit="addMainTask(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input type="text" name="title" placeholder="Что нужно сделать?" class="glass-input sm:col-span-6 rounded-ios-sm px-3.5 py-2.5 text-sm" required />
+            <select name="priority" class="glass-input sm:col-span-2 rounded-ios-sm px-3 py-2.5 text-sm">
+              ${TASK_PRIORITIES.map(p => `<option value="${p}">${p}</option>`).join('')}
+            </select>
+            <input type="text" name="due" placeholder="Срок (напр. Сегодня)" class="glass-input sm:col-span-2 rounded-ios-sm px-3.5 py-2.5 text-sm" />
+            <button type="submit" class="sm:col-span-2 rounded-ios-sm accent-pill-active py-2.5 text-sm font-medium cursor-pointer">+ Добавить</button>
+          </form>
+
+          <div class="space-y-2">
+            ${filtered.map(t => `
+              <div class="p-3.5 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] flex items-center justify-between gap-3">
+                <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                  <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleMainTask('${t.id}')" class="accent-[#0A84FF] w-4 h-4 cursor-pointer" />
+                  <div class="min-w-0">
+                    <div class="text-sm font-medium truncate ${t.done ? 'line-through text-muted-glass' : ''}">${escapeHtml(t.title)}</div>
+                    <div class="text-[11px] text-muted-glass mt-0.5">Срок: ${escapeHtml(t.due || 'Без срока')}</div>
+                  </div>
+                </label>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${getPriorityBadgeStyle(t.priority)}">${escapeHtml(t.priority || 'Фокус')}</span>
+                  <button type="button" onclick="deleteMainTask('${t.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+                </div>
+              </div>
+            `).join('') || `<p class="text-xs text-muted-glass text-center py-6">Нет задач в выбранной категории</p>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function setTaskFilter(f) {
+      state.taskFilter = f;
+      saveState();
+      renderMainView();
+    }
+
+    function addMainTask(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.tasks.unshift({
+        id: uid('t'),
+        title: fd.get('title').trim(),
+        priority: fd.get('priority'),
+        due: fd.get('due').trim() || 'Сегодня',
+        done: false
+      });
+      e.target.reset();
+      saveState();
+      renderMainView();
+    }
+
+    function toggleMainTask(id) {
+      const t = state.tasks.find(item => item.id === id);
+      if (t) {
+        t.done = !t.done;
+        saveState();
+        renderMainView();
+      }
+    }
+
+    function deleteMainTask(id) {
+      state.tasks = state.tasks.filter(item => item.id !== id);
+      saveState();
+      renderMainView();
+    }
+
+    // =========================================================================
+    // 4. ГАЛЕРЕЯ МОТИВАЦИИ
+    // =========================================================================
+    function renderMotivationView() {
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-semibold">Галерея мотивации</h2>
+              <p class="text-xs sm:text-sm text-secondary-glass">Загружайте фото с устройства или добавляйте мотивирующие карточки</p>
+            </div>
+            <button type="button" onclick="openMotivationModal()" class="px-4 py-2.5 rounded-ios-sm accent-pill-active text-xs sm:text-sm font-medium cursor-pointer">
+              + Добавить фото / карточку
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${state.motivation.map(m => `
+              <div class="relative overflow-hidden square-card rounded-[26px] border border-[var(--glass-border)] flex flex-col justify-end p-4 sm:p-5 bg-gradient-to-br ${m.gradient || 'from-[#0A84FF]/30 to-[#090D16]'}">
+                ${m.imageDataUrl
+                  ? `<img src="${escapeHtml(m.imageDataUrl)}" alt="${escapeHtml(m.title)}" class="absolute inset-0 w-full h-full object-cover z-0" />
+                     <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent z-0"></div>`
+                  : ''
+                }
+                <div class="relative z-10 text-white flex flex-col justify-end h-full">
+                  <div class="text-sm sm:text-base font-semibold leading-snug line-clamp-3">${escapeHtml(m.title)}</div>
+                  <p class="text-xs text-white/80 mt-1 line-clamp-2">${escapeHtml(m.caption || '')}</p>
+                  <div class="flex justify-end mt-2.5 pt-2 border-t border-white/15">
+                    <button type="button" onclick="deleteMotivation('${m.id}')" class="text-xs text-white/75 hover:text-red-300 cursor-pointer">Удалить</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function openMotivationModal() {
+      openModal(`
+        <h3 class="text-lg font-semibold mb-4">Новая мотивирующая карточка</h3>
+        <form onsubmit="saveMotivation(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Заголовок / цитата</label>
+            <input type="text" name="title" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Подпись</label>
+            <input type="text" name="caption" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Загрузить фото из галереи / с устройства</label>
+            <input type="file" id="mot-image-file" accept="image/*" class="glass-input w-full rounded-ios-sm px-3 py-1.5 text-xs" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-ios-sm border border-[var(--glass-border)] text-sm cursor-pointer">Отмена</button>
+            <button type="submit" class="px-5 py-2 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveMotivation(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const fileInput = document.getElementById('mot-image-file');
+      const commit = (imageDataUrl = '') => {
+        state.motivation.unshift({
+          id: uid('mot'),
+          title: fd.get('title').trim(),
+          caption: fd.get('caption').trim(),
+          gradient: 'from-[#0A84FF]/40 via-[#1E3A8A]/45 to-[#090D16]',
+          imageDataUrl
+        });
+        saveState();
+        closeModal();
+        renderMainView();
+        showToast('Карточка добавлена в галерею');
+      };
+
+      if (fileInput?.files?.[0]) {
+        compressAndReadImageFile(fileInput, commit, 1200, 0.82);
+      } else {
+        commit('');
+      }
+    }
+
+    function deleteMotivation(id) {
+      state.motivation = state.motivation.filter(m => m.id !== id);
+      saveState();
+      renderMainView();
+    }
+
+    // =========================================================================
+    // 5. PROMPT LIBRARY
+    // =========================================================================
+    function renderPromptsView() {
+      const tagFilter = state.promptTagFilter;
+      const query = (state.promptSearch || '').toLowerCase().trim();
+
+      const filtered = state.prompts.filter(p => {
+        const matchTag = tagFilter === 'Все' || p.tag === tagFilter;
+        const matchText = !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.text.toLowerCase().includes(query) ||
+          p.tag.toLowerCase().includes(query);
+        return matchTag && matchText;
+      });
+
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-semibold">Prompt Library</h2>
+              <p class="text-xs sm:text-sm text-secondary-glass">Теги Fashion, Beauty, Product, Lifestyle, Portrait, Video · копирование в 1 клик</p>
+            </div>
+            <button type="button" onclick="openPromptModal()" class="px-4 py-2.5 rounded-ios-sm accent-pill-active text-xs sm:text-sm font-medium cursor-pointer">
+              + Новый промпт
+            </button>
+          </div>
+
+          <div class="flex flex-col md:flex-row gap-3">
+            <input
+              type="text"
+              value="${escapeHtml(state.promptSearch)}"
+              oninput="setPromptSearch(this.value)"
+              placeholder="Поиск по промптам..."
+              class="glass-input md:w-72 rounded-ios-sm px-3.5 py-2 text-sm"
+            />
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              ${['Все', ...PROMPT_TAGS].map(tag => `
+                <button
+                  type="button"
+                  onclick="setPromptTag('${tag}')"
+                  class="px-3 py-1.5 rounded-full text-xs font-medium shrink-0 cursor-pointer transition-all ${
+                    tagFilter === tag ? 'accent-pill-active' : 'border border-[var(--glass-border)] text-secondary-glass hover:border-[#0A84FF]/45'
+                  }"
+                >
+                  ${escapeHtml(tag)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+            ${filtered.map(p => `
+              <div class="p-4 rounded-ios-lg bg-white/[0.03] border border-[var(--glass-border)] flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full accent-soft-badge font-medium">${escapeHtml(p.tag)}</span>
+                    <span class="text-[11px] text-muted-glass">${escapeHtml(p.model || '')}</span>
+                  </div>
+                  <h3 class="text-sm font-semibold">${escapeHtml(p.title)}</h3>
+                  <p class="text-xs text-secondary-glass mt-1.5 line-clamp-4 leading-relaxed">${escapeHtml(p.text)}</p>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--glass-border)]">
+                  <button
+                    type="button"
+                    onclick="copyPromptById('${p.id}')"
+                    class="px-3 py-1.5 rounded-ios-sm accent-pill-active text-xs font-medium cursor-pointer"
+                  >
+                    Копировать
+                  </button>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="openPromptModal('${p.id}')" class="text-xs text-secondary-glass hover:text-[var(--text-primary)] cursor-pointer">Изм.</button>
+                    <button type="button" onclick="deletePrompt('${p.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+                  </div>
+                </div>
+              </div>
+            `).join('') || `<p class="text-sm text-muted-glass col-span-full py-6 text-center">Промпты по вашему фильтру не найдены.</p>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function setPromptTag(tag) {
+      state.promptTagFilter = tag;
+      saveState();
+      renderMainView();
+    }
+
+    function setPromptSearch(val) {
+      state.promptSearch = val;
+      saveState();
+      renderMainView();
+    }
+
+    function copyPromptById(id) {
+      const p = state.prompts.find(item => item.id === id);
+      if (p) copyToClipboard(p.text, `Промпт «${p.title}» скопирован`);
+    }
+
+    function openPromptModal(promptId = null) {
+      const p = promptId ? state.prompts.find(item => item.id === promptId) : null;
+      openModal(`
+        <h3 class="text-lg font-semibold mb-4">${p ? 'Редактировать промпт' : 'Новый промпт'}</h3>
+        <form onsubmit="savePrompt(event, '${p ? p.id : ''}')" class="space-y-3">
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Название</label>
+            <input type="text" name="title" value="${p ? escapeHtml(p.title) : ''}" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" required />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">Тег</label>
+              <select name="tag" class="glass-input w-full rounded-ios-sm px-3 py-2 text-sm">
+                ${PROMPT_TAGS.map(t => `<option value="${t}" ${p?.tag === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">Модель / инструмент</label>
+              <input type="text" name="model" value="${p ? escapeHtml(p.model || 'Flux / Midjourney') : 'Flux / Midjourney'}" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Текст промпта</label>
+            <textarea name="text" rows="5" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" required>${p ? escapeHtml(p.text) : ''}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-ios-sm border border-[var(--glass-border)] text-sm cursor-pointer">Отмена</button>
+            <button type="submit" class="px-5 py-2 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function savePrompt(e, promptId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = promptId ? state.prompts.find(item => item.id === promptId) : null;
+      const payload = {
+        title: fd.get('title').trim(),
+        tag: fd.get('tag'),
+        model: fd.get('model').trim(),
+        text: fd.get('text').trim()
+      };
+      if (existing) {
+        Object.assign(existing, payload);
+      } else {
+        state.prompts.unshift({ id: uid('pr'), ...payload });
+      }
+      saveState();
+      closeModal();
+      renderMainView();
+      showToast('Промпт сохранен');
+    }
+
+    function deletePrompt(id) {
+      state.prompts = state.prompts.filter(p => p.id !== id);
+      saveState();
+      renderMainView();
+    }
+
+    // =========================================================================
+    // 6. КОНТЕНТ-ПЛАН (strictly square 3D flip cards + visible back text)
+    // =========================================================================
+    let pendingContentImageData = '';
+
+    function getContentGalleryPresets() {
+      const uploadedFromMotivation = state.motivation
+        .filter(m => m.imageDataUrl)
+        .map(m => ({ label: `Галерея: ${m.title}`, src: m.imageDataUrl }));
+
+      const builtInPresets = [
+        { label: 'Neon Blue Studio', src: 'https://placehold.co/600x600/0A2540/60A5FA?text=AI+Studio+Blue' },
+        { label: 'Glass Editorial', src: 'https://placehold.co/600x600/0F172A/93C5FD?text=Editorial+Frame' },
+        { label: 'Motion Reel Mood', src: 'https://placehold.co/600x600/172554/38BDF8?text=AI+Motion' }
+      ];
+
+      return [...uploadedFromMotivation, ...builtInPresets];
+    }
+
+    function flipContentCard(e, cardEl) {
+      if (e) e.stopPropagation();
+      if (!cardEl) return;
+      cardEl.classList.toggle('is-flipped');
+    }
+
+    function flipContentCardBack(e, btnEl) {
+      if (e) e.stopPropagation();
+      const card = btnEl?.closest('.cp-flip-card');
+      if (card) {
+        card.classList.remove('is-flipped');
+      }
+    }
+
+    function extractBackTodoLines(item) {
+      const lines = [];
+      if (Array.isArray(item.todoNotes)) {
+        item.todoNotes.forEach(entry => {
+          const clean = String(entry || '').trim();
+          if (clean) lines.push(clean);
+        });
+      }
+      if (!lines.length && typeof item.todoNote === 'string' && item.todoNote.trim()) {
+        item.todoNote
+          .split(/\n+|•|;/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .forEach(s => lines.push(s));
+      }
+      if (!lines.length && typeof item.notes === 'string' && item.notes.trim()) {
+        item.notes.split(/\n+|•|;/).map(s => s.trim()).filter(Boolean).forEach(s => lines.push(s));
+      }
+      if (!lines.length && typeof item.description === 'string' && item.description.trim()) {
+        item.description.split(/\n+|•|;/).map(s => s.trim()).filter(Boolean).forEach(s => lines.push(s));
+      }
+      if (!lines.length) {
+        lines.push(`Подготовить пост «${item.title || 'Без названия'}» для ${item.platform || 'площадки'}.`);
+        lines.push(`Дата: ${item.date || 'не указана'} • Статус: ${item.status || 'Идея'}.`);
+      }
+      return lines;
+    }
+
+    function renderContentPlanView() {
+      const dayFilter = state.contentDayFilter;
+      const visibleDays = dayFilter === 'Все' ? DAYS_OF_WEEK.slice(0, 6) : [dayFilter];
+
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-semibold">Контент-план</h2>
+              <p class="text-xs sm:text-sm text-secondary-glass">Нажмите на квадратную карточку, чтобы перевернуть её и посмотреть «Что нужно сделать» внутри квадрата</p>
+            </div>
+            <button
+              type="button"
+              onclick="openContentPlanModal()"
+              class="px-4 py-2.5 rounded-ios-sm accent-pill-active text-xs sm:text-sm font-medium cursor-pointer"
+            >
+              + Запланировать пост
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            ${['Все', ...DAYS_OF_WEEK].map(d => `
+              <button
+                type="button"
+                onclick="setContentDayFilter('${d}')"
+                class="px-3 py-1.5 rounded-full text-xs font-medium shrink-0 cursor-pointer transition-all ${
+                  dayFilter === d ? 'accent-pill-active' : 'border border-[var(--glass-border)] text-secondary-glass hover:border-[#0A84FF]/45'
+                }"
+              >
+                ${escapeHtml(d)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 items-start">
+            ${visibleDays.map(day => {
+              const items = state.contentPlan.filter(c => c.day === day);
+              return `
+                <div class="rounded-ios-lg p-3.5 bg-white/[0.025] border border-[var(--glass-border)] flex flex-col gap-3">
+                  <div class="flex items-center justify-between pb-2 border-b border-[var(--glass-border)]">
+                    <span class="text-xs font-semibold">${escapeHtml(day)}</span>
+                    <span class="text-[11px] text-muted-glass">${items.length}</span>
+                  </div>
+
+                  <div class="space-y-3">
+                    ${items.map(item => {
+                      const hasPhotoBg = item.bgMode === 'photo' && Boolean(item.bgImage);
+                      const overlayPercent = Math.min(90, Math.max(0, Number(item.bgOverlayOpacity ?? 52)));
+                      const overlayAlpha = overlayPercent / 100;
+                      const bottomAlpha = Math.min(0.95, Math.max(0.74, overlayAlpha + 0.24));
+                      const textToneClass = hasPhotoBg ? 'text-white drop-shadow-sm' : '';
+                      const todoLines = extractBackTodoLines(item);
+
+                      return `
+                        <div
+                          onclick="flipContentCard(event, this)"
+                          role="button"
+                          tabindex="0"
+                          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipContentCard(event, this);}"
+                          title="Нажмите, чтобы перевернуть карточку"
+                          class="cp-flip-card square-card w-full cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#0A84FF]/60"
+                        >
+                          <div class="cp-card-inner">
+                            <!-- FRONT FACE -->
+                            <div class="cp-card-front relative p-3.5 ${hasPhotoBg ? '' : `bg-gradient-to-br ${item.accentGradient || 'from-[#0A84FF]/30 to-[#1D4ED8]/20'}`} border border-[var(--glass-border)] flex flex-col justify-between">
+                              ${hasPhotoBg ? `
+                                <img
+                                  src="${escapeHtml(item.bgImage)}"
+                                  alt="${escapeHtml(item.title)}"
+                                  onerror="this.src='https://placehold.co/600x600/0F172A/60A5FA?text=Preview'"
+                                  class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+                                />
+                                <div
+                                  class="absolute inset-0 z-0 pointer-events-none"
+                                  style="background: linear-gradient(180deg, rgba(6, 10, 20, ${(overlayAlpha * 0.35).toFixed(2)}) 0%, rgba(6, 10, 20, 0.04) 45%, rgba(6, 10, 20, ${bottomAlpha.toFixed(2)}) 100%);"
+                                ></div>
+                              ` : ''}
+
+                              <div class="relative z-10 flex items-center justify-between gap-1.5">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider truncate ${hasPhotoBg ? 'text-sky-300' : 'text-[#0A84FF]'}">${escapeHtml(item.platform)}</span>
+                                <span class="text-[10px] shrink-0 ${hasPhotoBg ? 'text-white/85' : 'text-muted-glass'}">${escapeHtml(item.date)}</span>
+                              </div>
+
+                              <div class="relative z-10 mt-auto flex flex-col gap-2">
+                                <div class="text-xs sm:text-sm font-semibold leading-snug line-clamp-2 ${textToneClass}">
+                                  ${escapeHtml(item.title)}
+                                </div>
+
+                                <div onclick="event.stopPropagation()" class="pt-2 border-t ${hasPhotoBg ? 'border-white/20' : 'border-white/10'} flex items-center justify-between gap-1.5">
+                                  <select
+                                    onchange="updateContentStatus('${item.id}', this.value)"
+                                    class="glass-input rounded-md px-2 py-0.5 text-[10px] font-medium cursor-pointer ${hasPhotoBg ? 'bg-black/65 text-white border-white/25' : ''}"
+                                  >
+                                    ${CONTENT_STATUSES.map(st => `<option value="${st}" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                                  </select>
+
+                                  <div class="flex items-center gap-2">
+                                    ${item.materialUrl ? `<a href="${escapeHtml(item.materialUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs ${hasPhotoBg ? 'text-sky-300' : 'text-[#0A84FF]'} hover:underline" title="Материалы">↗</a>` : ''}
+                                    <button type="button" onclick="event.stopPropagation(); openContentPlanModal('${item.id}')" class="text-xs ${hasPhotoBg ? 'text-white/90 hover:text-white' : 'text-muted-glass hover:text-[var(--text-primary)]'} cursor-pointer" title="Редактировать / сменить фото">✎</button>
+                                    <button type="button" onclick="event.stopPropagation(); deleteContentItem('${item.id}')" class="text-xs ${hasPhotoBg ? 'text-white/90 hover:text-red-300' : 'text-muted-glass hover:text-red-400'} cursor-pointer" title="Удалить">✕</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- BACK FACE: strictly locked inside the 1:1 square with visible high-contrast text -->
+                            <div class="cp-card-back p-3 flex flex-col justify-between gap-2 min-h-0">
+                              <div class="flex items-center justify-between gap-2 shrink-0">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#0A84FF] truncate">Что нужно сделать</span>
+                                <span class="text-[10px] font-semibold text-secondary-glass truncate shrink-0">${escapeHtml(item.platform)}</span>
+                              </div>
+
+                              <div class="flex-1 min-h-0 overflow-y-auto rounded-ios-md p-2.5 bg-white/[0.06] border border-[var(--glass-border)] text-left">
+                                <p class="text-[11px] font-semibold mb-1.5 leading-snug">${escapeHtml(item.title)}</p>
+                                <ul class="space-y-1 text-[11px] leading-snug list-disc list-inside">
+                                  ${todoLines.map(line => `<li>${escapeHtml(line)}</li>`).join('')}
+                                </ul>
+                              </div>
+
+                              <div onclick="event.stopPropagation()" class="pt-1.5 border-t border-[var(--glass-border)] flex items-center justify-between gap-2 shrink-0">
+                                <button
+                                  type="button"
+                                  onclick="event.stopPropagation(); openContentPlanModal('${item.id}')"
+                                  class="text-[11px] font-medium text-[#0A84FF] hover:underline cursor-pointer"
+                                >
+                                  ✎ Изменить
+                                </button>
+                                <button
+                                  type="button"
+                                  onclick="flipContentCardBack(event, this)"
+                                  class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium accent-soft-badge hover:brightness-110 cursor-pointer"
+                                >
+                                  Назад ↻
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('') || `<p class="text-[11px] text-muted-glass text-center py-6">Нет публикаций</p>`}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function setContentDayFilter(day) {
+      state.contentDayFilter = day;
+      saveState();
+      renderMainView();
+    }
+
+    function updateContentStatus(id, status) {
+      const item = state.contentPlan.find(c => c.id === id);
+      if (item) {
+        item.status = status;
+        saveState();
+        showToast(`Статус: ${status}`);
+      }
+    }
+
+    function refreshContentModalPreview() {
+      const previewBox = document.getElementById('cp-live-preview');
+      const previewImg = document.getElementById('cp-live-preview-img');
+      const previewOverlay = document.getElementById('cp-live-preview-overlay');
+      const modeEl = document.querySelector('#modal-panel input[name="bgMode"]:checked');
+      const urlInput = document.getElementById('cp-bg-url');
+      const rangeInput = document.querySelector('#modal-panel input[name="bgOverlayOpacity"]');
+      const overlayValLabel = document.getElementById('cp-overlay-val');
+
+      const mode = modeEl ? modeEl.value : 'glass';
+      const opacityPercent = rangeInput ? Number(rangeInput.value) : 52;
+      if (overlayValLabel) overlayValLabel.textContent = `${opacityPercent}%`;
+
+      const activeSrc = pendingContentImageData || (urlInput ? urlInput.value.trim() : '');
+
+      if (previewBox) {
+        previewBox.classList.toggle('hidden', !(mode === 'photo' && activeSrc));
+      }
+      if (previewImg && activeSrc) {
+        previewImg.src = activeSrc;
+      }
+      if (previewOverlay) {
+        const alpha = Math.min(90, Math.max(0, opacityPercent)) / 100;
+        previewOverlay.style.background = `linear-gradient(180deg, rgba(6, 10, 20, ${(alpha * 0.65).toFixed(2)}) 0%, rgba(6, 10, 20, ${alpha.toFixed(2)}) 100%)`;
+      }
+    }
+
+    function toggleContentModalBgFields(mode) {
+      const photoFields = document.getElementById('cp-photo-fields');
+      const glassRadio = document.getElementById('cp-mode-glass-pill');
+      const photoRadio = document.getElementById('cp-mode-photo-pill');
+
+      if (glassRadio && photoRadio) {
+        if (mode === 'photo') {
+          photoRadio.className = 'px-3 py-1 rounded-full text-xs font-medium cursor-pointer border accent-pill-active border-transparent';
+          glassRadio.className = 'px-3 py-1 rounded-full text-xs font-medium cursor-pointer border border-[var(--glass-border)]';
+        } else {
+          glassRadio.className = 'px-3 py-1 rounded-full text-xs font-medium cursor-pointer border accent-pill-active border-transparent';
+          photoRadio.className = 'px-3 py-1 rounded-full text-xs font-medium cursor-pointer border border-[var(--glass-border)]';
+        }
+      }
+
+      if (photoFields) {
+        if (mode === 'photo') {
+          photoFields.classList.remove('hidden');
+        } else {
+          photoFields.classList.add('hidden');
+        }
+      }
+      refreshContentModalPreview();
+    }
+
+    function applyContentGalleryPreset(src) {
+      if (!src) return;
+      pendingContentImageData = src;
+      const urlInput = document.getElementById('cp-bg-url');
+      if (urlInput) {
+        urlInput.value = src.startsWith('data:') ? '' : src;
+      }
+      const fileInput = document.getElementById('cp-bg-file');
+      if (fileInput) fileInput.value = '';
+      refreshContentModalPreview();
+    }
+
+    function openContentPlanModal(itemId = null) {
+      const c = itemId ? state.contentPlan.find(item => item.id === itemId) : null;
+      const currentMode = c?.bgMode || 'glass';
+      const currentOverlay = c?.bgOverlayOpacity ?? 52;
+      const initialTodoText = c
+        ? (c.todoNote || (Array.isArray(c.todoNotes) ? c.todoNotes.join('\n') : (c.notes || c.description || '')))
+        : '';
+      pendingContentImageData = currentMode === 'photo' ? (c?.bgImage || '') : '';
+      const presets = getContentGalleryPresets();
+
+      openModal(`
+        <h3 class="text-lg font-semibold mb-4">${c ? 'Редактировать публикацию' : 'Новая публикация в контент-план'}</h3>
+        <form onsubmit="saveContentPost(event, '${c ? c.id : ''}')" class="space-y-3">
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Тема / заголовок публикации</label>
+            <input type="text" name="title" value="${c ? escapeHtml(c.title) : ''}" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Что нужно сделать (показывается внутри перевернутого квадрата)</label>
+            <textarea name="todoNote" rows="3" placeholder="Каждый пункт с новой строки или краткое описание задач..." class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm">${escapeHtml(initialTodoText)}</textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">День недели</label>
+              <select name="day" class="glass-input w-full rounded-ios-sm px-3 py-2 text-sm">
+                ${DAYS_OF_WEEK.map(d => `<option value="${d}" ${c?.day === d ? 'selected' : ''}>${d}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">Дата выхода</label>
+              <input type="text" name="date" value="${c ? escapeHtml(c.date) : '20 дек'}" class="glass-input w-full rounded-ios-sm px-3 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">Площадка (введите вручную)</label>
+              <input
+                type="text"
+                name="platform"
+                value="${c ? escapeHtml(c.platform) : ''}"
+                placeholder="Instagram, Telegram, YouTube..."
+                class="glass-input w-full rounded-ios-sm px-3 py-2 text-sm"
+                required
+              />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">Статус готовности</label>
+              <select name="status" class="glass-input w-full rounded-ios-sm px-3 py-2 text-sm">
+                ${CONTENT_STATUSES.map(st => `<option value="${st}" ${c?.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-secondary-glass mb-1">Ссылка на готовые материалы</label>
+              <input type="url" name="materialUrl" value="${c ? escapeHtml(c.materialUrl || '') : 'https://'}" class="glass-input w-full rounded-ios-sm px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold">Оформление фона карточки</span>
+              <div class="flex gap-1.5">
+                <label id="cp-mode-glass-pill" class="px-3 py-1 rounded-full text-xs font-medium cursor-pointer border ${currentMode === 'glass' ? 'accent-pill-active border-transparent' : 'border-[var(--glass-border)]'}">
+                  <input type="radio" name="bgMode" value="glass" ${currentMode === 'glass' ? 'checked' : ''} onchange="toggleContentModalBgFields('glass')" class="sr-only" />
+                  Плашка / текст
+                </label>
+                <label id="cp-mode-photo-pill" class="px-3 py-1 rounded-full text-xs font-medium cursor-pointer border ${currentMode === 'photo' ? 'accent-pill-active border-transparent' : 'border-[var(--glass-border)]'}">
+                  <input type="radio" name="bgMode" value="photo" ${currentMode === 'photo' ? 'checked' : ''} onchange="toggleContentModalBgFields('photo')" class="sr-only" />
+                  Фото на фон
+                </label>
+              </div>
+            </div>
+
+            <div id="cp-photo-fields" class="${currentMode === 'photo' ? '' : 'hidden'} space-y-3 pt-1">
+              <div>
+                <label class="block text-xs text-secondary-glass mb-1">Загрузить фото из галереи / с устройства</label>
+                <input
+                  type="file"
+                  id="cp-bg-file"
+                  accept="image/*"
+                  onchange="compressAndReadImageFile(this, (dataUrl) => { pendingContentImageData = dataUrl; const u = document.getElementById('cp-bg-url'); if (u) u.value = ''; refreshContentModalPreview(); }, 1100, 0.8)"
+                  class="glass-input w-full rounded-ios-sm px-3 py-1.5 text-xs"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs text-secondary-glass mb-1">Или прямая ссылка на изображение (URL)</label>
+                <input
+                  type="text"
+                  id="cp-bg-url"
+                  name="bgImageUrl"
+                  value="${c?.bgImage && !c.bgImage.startsWith('data:') ? escapeHtml(c.bgImage) : ''}"
+                  oninput="pendingContentImageData = this.value.trim(); refreshContentModalPreview();"
+                  placeholder="https://..."
+                  class="glass-input w-full rounded-ios-sm px-3 py-1.5 text-xs"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs text-secondary-glass mb-1.5">Быстрый выбор из галереи / заготовок</label>
+                <div class="flex flex-wrap gap-2">
+                  ${presets.map(pr => `
+                    <button
+                      type="button"
+                      onclick="applyContentGalleryPreset(${JSON.stringify(pr.src)})"
+                      class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] border border-[var(--glass-border)] hover:border-[#0A84FF]/60 bg-black/20 cursor-pointer"
+                    >
+                      <img src="${escapeHtml(pr.src)}" alt="" class="w-5 h-5 rounded object-cover" />
+                      <span>${escapeHtml(pr.label)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs text-secondary-glass mb-1">
+                  <span>Затемнение поверх фото для читаемости текста</span>
+                  <span id="cp-overlay-val">${currentOverlay}%</span>
+                </div>
+                <input
+                  type="range"
+                  name="bgOverlayOpacity"
+                  min="0"
+                  max="90"
+                  value="${currentOverlay}"
+                  oninput="refreshContentModalPreview()"
+                  class="w-full accent-[#0A84FF] cursor-pointer"
+                />
+              </div>
+
+              <div id="cp-live-preview" class="${currentMode === 'photo' && pendingContentImageData ? '' : 'hidden'} relative overflow-hidden rounded-ios-md h-24 border border-[var(--glass-border)] flex items-end p-3">
+                <img id="cp-live-preview-img" src="${escapeHtml(pendingContentImageData)}" alt="Предпросмотр фона" class="absolute inset-0 w-full h-full object-cover z-0" />
+                <div id="cp-live-preview-overlay" class="absolute inset-0 z-0" style="background: linear-gradient(180deg, rgba(6, 10, 20, 0.34) 0%, rgba(6, 10, 20, 0.52) 100%);"></div>
+                <span class="relative z-10 text-xs font-medium text-white">Предпросмотр фонового изображения</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-ios-sm border border-[var(--glass-border)] text-sm cursor-pointer">Отмена</button>
+            <button type="submit" class="px-5 py-2 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">Сохранить</button>
+          </div>
+        </form>
+      `);
+      refreshContentModalPreview();
+    }
+
+    function saveContentPost(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = id ? state.contentPlan.find(item => item.id === id) : null;
+      const bgMode = fd.get('bgMode') || 'glass';
+      const bgOverlayOpacity = Number(fd.get('bgOverlayOpacity') ?? 52);
+      const urlField = (fd.get('bgImageUrl') || '').trim();
+      const fileInput = document.getElementById('cp-bg-file');
+      const rawTodo = (fd.get('todoNote') || '').trim();
+      const parsedTodoNotes = rawTodo
+        ? rawTodo.split(/\n+/).map(s => s.trim()).filter(Boolean)
+        : [];
+
+      const basePayload = {
+        title: fd.get('title').trim(),
+        todoNote: rawTodo,
+        todoNotes: parsedTodoNotes,
+        day: fd.get('day'),
+        date: fd.get('date').trim(),
+        platform: fd.get('platform').trim(),
+        status: fd.get('status'),
+        materialUrl: fd.get('materialUrl').trim(),
+        bgMode,
+        bgOverlayOpacity
+      };
+
+      const commitWithImage = (resolvedImage) => {
+        const finalImage = bgMode === 'photo' ? resolvedImage : '';
+        if (bgMode === 'photo' && !finalImage) {
+          showToast('Выберите файл, пресет из галереи или укажите ссылку на фото', 'error');
+          return;
+        }
+        if (existing) {
+          const idx = state.contentPlan.findIndex(item => item.id === id);
+          if (idx !== -1) {
+            state.contentPlan[idx] = {
+              ...state.contentPlan[idx],
+              ...basePayload,
+              bgImage: finalImage
+            };
+          }
+        } else {
+          state.contentPlan.push({
+            id: uid('cp-item'),
+            ...basePayload,
+            bgImage: finalImage,
+            accentGradient: 'from-[#0A84FF]/30 to-[#1D4ED8]/20'
+          });
+        }
+        pendingContentImageData = '';
+        saveState();
+        closeModal();
+        renderAll();
+        showToast('Публикация сохранена');
+      };
+
+      if (bgMode === 'photo' && fileInput?.files?.[0]) {
+        compressAndReadImageFile(fileInput, (dataUrl) => commitWithImage(dataUrl), 1100, 0.8);
+      } else if (bgMode === 'photo') {
+        const nextImg = urlField || pendingContentImageData || existing?.bgImage || '';
+        commitWithImage(nextImg);
+      } else {
+        commitWithImage('');
+      }
+    }
+
+    function deleteContentItem(id) {
+      state.contentPlan = state.contentPlan.filter(item => item.id !== id);
+      saveState();
+      renderMainView();
+    }
+
+    // =========================================================================
+    // 7. ДОПОЛНИТЕЛЬНЫЕ И ПОЛЬЗОВАТЕЛЬСКИЕ БЛОКИ
+    // =========================================================================
+    function renderQuickIdeasView() {
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold">Быстрые идеи</h2>
+              <p class="text-xs sm:text-sm text-secondary-glass">Оперативные задумки для роликов, съемок и экспериментов</p>
+            </div>
+            <button type="button" onclick="removeOrHideBlock('quick-notes')" class="text-xs text-red-400 hover:underline cursor-pointer">Удалить блок</button>
+          </div>
+
+          <form onsubmit="addQuickIdea(event)" class="flex gap-2">
+            <input type="text" name="idea" placeholder="Записать идею..." class="glass-input flex-1 rounded-ios-sm px-3.5 py-2.5 text-sm" required />
+            <button type="submit" class="px-4 py-2.5 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">Добавить</button>
+          </form>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${state.quickIdeas.map(q => `
+              <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] flex items-start justify-between gap-3">
+                <p class="text-sm leading-relaxed">${escapeHtml(q.text)}</p>
+                <button type="button" onclick="deleteQuickIdea('${q.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function addQuickIdea(e) {
+      e.preventDefault();
+      const input = e.target.elements.idea;
+      const text = input.value.trim();
+      if (!text) return;
+      state.quickIdeas.unshift({ id: uid('qi'), text });
+      input.value = '';
+      saveState();
+      renderMainView();
+    }
+
+    function deleteQuickIdea(id) {
+      state.quickIdeas = state.quickIdeas.filter(q => q.id !== id);
+      saveState();
+      renderMainView();
+    }
+
+    function renderRendersHubView() {
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold">Референсы и рендеры</h2>
+              <p class="text-xs sm:text-sm text-secondary-glass">Быстрые ссылки на облачные папки, исходники и сеты референсов</p>
+            </div>
+            <button type="button" onclick="removeOrHideBlock('renders-hub')" class="text-xs text-red-400 hover:underline cursor-pointer">Удалить блок</button>
+          </div>
+
+          <form onsubmit="addRenderLink(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input type="text" name="title" placeholder="Название папки / ресурса" class="glass-input rounded-ios-sm px-3.5 py-2 text-sm" required />
+            <input type="text" name="category" placeholder="Категория (4K, LoRA...)" class="glass-input rounded-ios-sm px-3.5 py-2 text-sm" required />
+            <input type="url" name="url" value="https://" class="glass-input rounded-ios-sm px-3.5 py-2 text-sm" required />
+            <button type="submit" class="rounded-ios-sm accent-pill-active py-2 text-sm font-medium cursor-pointer">+ Добавить</button>
+          </form>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${state.rendersHub.map(r => `
+              <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="text-[11px] px-2 py-0.5 rounded-full accent-soft-badge">${escapeHtml(r.category)}</span>
+                  <div class="text-sm font-semibold mt-1 truncate">${escapeHtml(r.title)}</div>
+                  <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#0A84FF] hover:underline truncate block mt-0.5">Открыть ресурс ↗</a>
+                </div>
+                <button type="button" onclick="deleteRenderLink('${r.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function addRenderLink(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.rendersHub.unshift({
+        id: uid('rh'),
+        title: fd.get('title').trim(),
+        category: fd.get('category').trim(),
+        url: fd.get('url').trim(),
+        note: ''
+      });
+      e.target.reset();
+      saveState();
+      renderMainView();
+    }
+
+    function deleteRenderLink(id) {
+      state.rendersHub = state.rendersHub.filter(r => r.id !== id);
+      saveState();
+      renderMainView();
+    }
+
+    function renderCustomBlockView(customId) {
+      const cb = state.customBlocks.find(b => b.id === customId);
+      if (!cb) return renderHomeDashboard();
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold">${escapeHtml(cb.title)}</h2>
+              <p class="text-xs sm:text-sm text-secondary-glass">${escapeHtml(cb.description || 'Кастомный блок')}</p>
+            </div>
+            <button type="button" onclick="deleteCustomBlock('${cb.id}')" class="px-3 py-1.5 rounded-ios-sm border border-[var(--glass-border)] text-red-400 text-xs cursor-pointer">Удалить блок</button>
+          </div>
+
+          <form onsubmit="addCustomItem(event, '${cb.id}')" class="flex gap-2">
+            <input type="text" name="text" placeholder="Добавить запись..." class="glass-input flex-1 rounded-ios-sm px-3.5 py-2.5 text-sm" required />
+            <input type="url" name="url" placeholder="Ссылка (опционально)" class="glass-input w-48 hidden sm:block rounded-ios-sm px-3.5 py-2.5 text-sm" />
+            <button type="submit" class="px-4 py-2.5 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">+</button>
+          </form>
+
+          <div class="space-y-2">
+            ${(cb.items || []).map(item => `
+              <div class="p-3 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-sm">${escapeHtml(item.text)}</div>
+                  ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#0A84FF] hover:underline truncate block">${escapeHtml(item.url)}</a>` : ''}
+                </div>
+                <button type="button" onclick="deleteCustomItem('${cb.id}', '${item.id}')" class="text-xs text-muted-glass hover:text-red-400 cursor-pointer">✕</button>
+              </div>
+            `).join('') || `<p class="text-xs text-muted-glass">Пока нет записей в этом блоке.</p>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function openAddBlockModal() {
+      openModal(`
+        <h3 class="text-lg font-semibold mb-4">Создать новый блок</h3>
+        <form onsubmit="createCustomBlock(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Название блока</label>
+            <input type="text" name="title" placeholder="Например: Контракты, LoRA модели, Смета" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" required />
+          </div>
+          <div>
+            <label class="block text-xs text-secondary-glass mb-1">Краткое описание</label>
+            <input type="text" name="description" placeholder="Для чего нужен этот блок" class="glass-input w-full rounded-ios-sm px-3.5 py-2 text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-ios-sm border border-[var(--glass-border)] text-sm cursor-pointer">Отмена</button>
+            <button type="submit" class="px-5 py-2 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">Создать</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function createCustomBlock(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const id = uid('cb');
+      state.customBlocks.push({
+        id,
+        title: fd.get('title').trim(),
+        description: fd.get('description').trim(),
+        items: []
+      });
+      state.activeView = `custom:${id}`;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast('Новый блок создан');
+    }
+
+    function deleteCustomBlock(id) {
+      state.customBlocks = state.customBlocks.filter(b => b.id !== id);
+      if (state.activeView === `custom:${id}`) state.activeView = 'home';
+      saveState();
+      renderAll();
+      showToast('Блок удален');
+    }
+
+    function removeOrHideBlock(blockId) {
+      if (blockId.startsWith('custom:')) {
+        deleteCustomBlock(blockId.replace('custom:', ''));
+        return;
+      }
+      const b = state.blocks.find(item => item.id === blockId);
+      if (b) {
+        b.visible = false;
+        if (state.activeView === blockId) state.activeView = 'home';
+        saveState();
+        renderAll();
+        showToast(`Блок «${b.title}» скрыт (можно вернуть в настройках)`);
+      }
+    }
+
+    function addCustomItem(e, customId) {
+      e.preventDefault();
+      const cb = state.customBlocks.find(b => b.id === customId);
+      if (!cb) return;
+      const fd = new FormData(e.target);
+      const text = fd.get('text').trim();
+      const rawUrl = fd.get('url').trim();
+      const url = rawUrl && rawUrl !== 'https://' ? rawUrl : '';
+      cb.items.unshift({ id: uid('ci'), text, url });
+      e.target.reset();
+      saveState();
+      renderMainView();
+    }
+
+    function deleteCustomItem(customId, itemId) {
+      const cb = state.customBlocks.find(b => b.id === customId);
+      if (!cb) return;
+      cb.items = cb.items.filter(i => i.id !== itemId);
+      saveState();
+      renderMainView();
+    }
+
+    // =========================================================================
+    // 8. НАСТРОЙКИ И УПРАВЛЕНИЕ БЛОКАМИ
+    // =========================================================================
+    function renderSettingsView() {
+      return `
+        <section class="liquid-glass rounded-ios-xl p-5 sm:p-6 space-y-6">
+          <div>
+            <h2 class="text-lg font-semibold">Настройки интерфейса и блоков</h2>
+            <p class="text-xs sm:text-sm text-secondary-glass">Тема оформления, управление блоками и резервное копирование данных</p>
+          </div>
+
+          <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold">Тема оформления</div>
+              <div class="text-xs text-muted-glass">Темное матовое стекло с синим акцентом Apple или светлая тема iPadOS</div>
+            </div>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                onclick="setTheme('dark')"
+                class="px-4 py-2 rounded-ios-sm text-xs font-medium cursor-pointer ${state.theme === 'dark' ? 'accent-pill-active' : 'border border-[var(--glass-border)]'}"
+              >
+                Темная тема
+              </button>
+              <button
+                type="button"
+                onclick="setTheme('light')"
+                class="px-4 py-2 rounded-ios-sm text-xs font-medium cursor-pointer ${state.theme === 'light' ? 'accent-pill-active' : 'border border-[var(--glass-border)]'}"
+              >
+                Светлая тема
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Видимость блоков</h3>
+              <button type="button" onclick="openAddBlockModal()" class="text-xs text-[#0A84FF] hover:underline cursor-pointer">+ Добавить блок</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+              ${state.blocks.map(b => `
+                <label class="flex items-center justify-between p-3 rounded-ios-sm bg-black/15 border border-[var(--glass-border)] cursor-pointer">
+                  <span class="text-xs font-medium">${escapeHtml(b.title)}</span>
+                  <input
+                    type="checkbox"
+                    ${b.visible ? 'checked' : ''}
+                    onchange="toggleBlockVisibility('${b.id}', this.checked)"
+                    class="accent-[#0A84FF] w-4 h-4 cursor-pointer"
+                  />
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-ios-md bg-white/[0.03] border border-[var(--glass-border)] flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold">Данные и резервное копирование</div>
+              <div class="text-xs text-muted-glass">Все изменения автоматически сохраняются в localStorage</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 rounded-ios-sm border border-[var(--glass-border)] hover:border-[#0A84FF]/50 text-xs cursor-pointer">
+                Экспорт JSON
+              </button>
+              <button type="button" onclick="openImportJsonModal()" class="px-3.5 py-2 rounded-ios-sm border border-[var(--glass-border)] hover:border-[#0A84FF]/50 text-xs cursor-pointer">
+                Импорт JSON
+              </button>
+              <button type="button" onclick="resetDemoData()" class="px-3.5 py-2 rounded-ios-sm border border-[var(--glass-border)] text-red-400 hover:border-red-400/50 text-xs cursor-pointer">
+                Сбросить данные
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      saveState();
+      renderAll();
+      showToast(theme === 'light' ? 'Включена светлая тема' : 'Включена темная тема');
+    }
+
+    function toggleBlockVisibility(id, visible) {
+      const b = state.blocks.find(item => item.id === id);
+      if (b) {
+        b.visible = visible;
+        saveState();
+        renderChrome();
+      }
+    }
+
+    function exportBackupJson() {
+      const dataStr = JSON.stringify(state, null, 2);
+      copyToClipboard(dataStr, 'JSON резервной копии скопирован в буфер');
+    }
+
+    function openImportJsonModal() {
+      openModal(`
+        <h3 class="text-lg font-semibold mb-3">Импорт резервной копии JSON</h3>
+        <form onsubmit="importBackupJson(event)" class="space-y-3">
+          <textarea name="json" rows="6" placeholder="Вставьте сюда ранее экспортированный JSON..." class="glass-input w-full rounded-ios-sm p-3 text-xs font-mono" required></textarea>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-ios-sm border border-[var(--glass-border)] text-sm cursor-pointer">Отмена</button>
+            <button type="submit" class="px-5 py-2 rounded-ios-sm accent-pill-active text-sm font-medium cursor-pointer">Восстановить</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function importBackupJson(e) {
+      e.preventDefault();
+      try {
+        const raw = e.target.elements.json.value.trim();
+        const parsed = JSON.parse(raw);
+        state = sanitizeState(parsed);
+        saveState();
+        closeModal();
+        renderAll();
+        showToast('Данные успешно импортированы');
+      } catch (err) {
+        showToast('Некорректный формат JSON', 'error');
+      }
+    }
+
+    function resetDemoData() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {
+        console.error(e);
+      }
+      state = cloneDefault();
+      saveState();
+      renderAll();
+      showToast('Исходные данные и блоки восстановлены');
+    }
+
+    function renderMainView() {
+      const container = document.getElementById('view-container');
+      if (!container) return;
+      container.className = 'flex-1 min-h-0 animate-in-smooth';
+
+      try {
+        let html = '';
+        if (state.activeView === 'home') {
+          html = renderHomeDashboard();
+        } else if (state.activeView === 'socials') {
+          html = renderSocialsView();
+        } else if (state.activeView === 'clients') {
+          html = renderClientsView();
+        } else if (state.activeView === 'tasks') {
+          html = renderTasksView();
+        } else if (state.activeView === 'motivation') {
+          html = renderMotivationView();
+        } else if (state.activeView === 'prompts') {
+          html = renderPromptsView();
+        } else if (state.activeView === 'content-plan') {
+          html = renderContentPlanView();
+        } else if (state.activeView === 'quick-notes') {
+          html = renderQuickIdeasView();
+        } else if (state.activeView === 'renders-hub') {
+          html = renderRendersHubView();
+        } else if (state.activeView.startsWith('custom:')) {
+          const cid = state.activeView.replace('custom:', '');
+          html = renderCustomBlockView(cid);
+        } else if (state.activeView === 'settings') {
+          html = renderSettingsView();
+        } else {
+          state.activeView = 'home';
+          html = renderHomeDashboard();
+        }
+        container.innerHTML = html;
+      } catch (err) {
+        console.error('Render error caught, recovering with safe default state:', err);
+        state = cloneDefault();
+        saveState();
+        container.innerHTML = renderHomeDashboard();
+      }
+    }
+
+    function renderAll() {
+      try {
+        renderChrome();
+        renderMainView();
+      } catch (err) {
+        console.error('Fatal render fallback:', err);
+        state = cloneDefault();
+        renderChrome();
+        const container = document.getElementById('view-container');
+        if (container) container.innerHTML = renderHomeDashboard();
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
