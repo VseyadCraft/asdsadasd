@@ -706,10 +706,10 @@
         contentDayFilter: typeof rawObj.contentDayFilter === 'string' ? rawObj.contentDayFilter : 'Все',
         taskFilter: typeof rawObj.taskFilter === 'string' ? rawObj.taskFilter : 'Все',
         editMode: Boolean(rawObj.editMode),
-        blocks: Array.isArray(rawObj.blocks) && rawObj.blocks.length ? rawObj.blocks : base.blocks,
+        blocks: Array.isArray(rawObj.blocks) ? rawObj.blocks : base.blocks,
         customBlocks: Array.isArray(rawObj.customBlocks) ? rawObj.customBlocks : base.customBlocks,
         socials: Array.isArray(rawObj.socials) ? rawObj.socials : base.socials,
-        clients: Array.isArray(rawObj.clients) && rawObj.clients.length ? rawObj.clients : base.clients,
+        clients: Array.isArray(rawObj.clients) ? rawObj.clients : base.clients,
         tasks: Array.isArray(rawObj.tasks) ? rawObj.tasks : base.tasks,
         motivation: Array.isArray(rawObj.motivation) ? rawObj.motivation : base.motivation,
         prompts: Array.isArray(rawObj.prompts) ? rawObj.prompts : base.prompts,
@@ -2933,6 +2933,7 @@
     function openImportJsonModal() {
       openModal(`
         <h3 class="text-lg font-semibold mb-3">Импорт резервной копии JSON</h3>
+        <p class="text-xs text-secondary-glass">Восстановление заменит текущие данные. При необходимости сначала экспортируйте их из настроек.</p>
         <form onsubmit="importBackupJson(event)" class="space-y-3">
           <textarea name="json" rows="6" placeholder="Вставьте сюда ранее экспортированный JSON..." class="glass-input w-full rounded-ios-sm p-3 text-xs font-mono" required></textarea>
           <div class="flex justify-end gap-2">
@@ -2943,19 +2944,44 @@
       `);
     }
 
+    function isWorkspaceBackup(value) {
+      const isRecord = entry => Boolean(entry) && typeof entry === 'object' && !Array.isArray(entry);
+      const isItem = entry => isRecord(entry) && typeof entry.id === 'string';
+      const isList = list => Array.isArray(list) && list.every(isItem);
+      if (!isRecord(value) || typeof value.creatorName !== 'string') return false;
+      const listKeys = Object.keys(DEFAULT_STATE).filter(key => Array.isArray(DEFAULT_STATE[key]));
+      if (!listKeys.every(key => isList(value[key]))) return false;
+      return value.clients.every(client => ['works', 'tasks', 'links', 'presentations']
+        .every(key => client[key] == null || isList(client[key])))
+        && value.customBlocks.every(block => isList(block.items));
+    }
+
     function importBackupJson(e) {
       e.preventDefault();
+      let parsed;
       try {
-        const raw = e.target.elements.json.value.trim();
-        const parsed = JSON.parse(raw);
-        state = sanitizeState(parsed);
-        saveState();
-        closeModal();
-        renderAll();
-        showToast('Данные успешно импортированы');
+        parsed = JSON.parse(e.target.elements.json.value.trim());
+        if (!isWorkspaceBackup(parsed)) throw new Error('Invalid workspace backup');
       } catch (err) {
-        showToast('Некорректный формат JSON', 'error');
+        showToast('Это не резервная копия приложения. Текущие данные не изменены.', 'error');
+        return;
       }
+      if (!window.confirm('Заменить текущие данные содержимым резервной копии?')) return;
+
+      const previousState = state;
+      try {
+        state = sanitizeState(parsed);
+        renderAll(true);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Failed to restore backup:', err);
+        state = previousState;
+        renderAll();
+        showToast('Не удалось восстановить резервную копию. Текущие данные не изменены.', 'error');
+        return;
+      }
+      closeModal();
+      showToast('Данные успешно импортированы');
     }
 
     function resetDemoData() {
@@ -2970,7 +2996,7 @@
       showToast('Исходные данные и блоки восстановлены');
     }
 
-    function renderMainView() {
+    function renderMainView(throwOnError = false) {
       const container = document.getElementById('view-container');
       if (!container) return;
       container.className = 'flex-1 min-h-0 animate-in-smooth';
@@ -3006,23 +3032,21 @@
         }
         container.innerHTML = html;
       } catch (err) {
-        console.error('Render error caught, recovering with safe default state:', err);
-        state = cloneDefault();
-        saveState();
-        container.innerHTML = renderHomeDashboard();
+        if (throwOnError) throw err;
+        console.error('Failed to render workspace:', err);
+        container.textContent = 'Не удалось открыть этот раздел. Сохранённые данные не изменены.';
       }
     }
 
-    function renderAll() {
+    function renderAll(throwOnError = false) {
       try {
         renderChrome();
-        renderMainView();
+        renderMainView(throwOnError);
       } catch (err) {
-        console.error('Fatal render fallback:', err);
-        state = cloneDefault();
-        renderChrome();
+        if (throwOnError) throw err;
+        console.error('Failed to render workspace:', err);
         const container = document.getElementById('view-container');
-        if (container) container.innerHTML = renderHomeDashboard();
+        if (container) container.textContent = 'Не удалось открыть рабочее пространство. Сохранённые данные не изменены.';
       }
     }
 
